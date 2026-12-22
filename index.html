@@ -6,9 +6,19 @@
   <title>Giftsplosion Checklist v2</title>
   <link rel="stylesheet" href="fonts/boblox-classic.css">
   <link rel="stylesheet" href="styles.css">
+  <script src="countdown-config.js" defer></script>
+  <script src="countdown-core.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <nav class="site-nav" aria-label="Page sections">
+    <div class="nav-tabs" role="tablist" aria-label="Giftsplosion sections">
+      <button type="button" class="nav-tab" id="checklist-tab" role="tab" aria-selected="true" aria-controls="checklist-panel">Checklist</button>
+      <button type="button" class="nav-tab" id="countdowns-tab" role="tab" aria-selected="false" aria-controls="countdowns-panel" tabindex="-1">Live Countdowns</button>
+    </div>
+  </nav>
   <main class="page">
+    <div id="checklist-panel" role="tabpanel" aria-labelledby="checklist-tab" tabindex="0">
     <header class="title-box">
       <h1>Giftsplosion Checklist</h1>
       <p class="subtitle">by Voidxant</p>
@@ -721,6 +731,64 @@
         </div>
       </section>
     </form>
+    </div>
+    <section class="countdowns-panel" id="countdowns-panel" role="tabpanel" aria-labelledby="countdowns-tab" tabindex="0" hidden>
+      <header class="title-box countdown-heading">
+        <h1>Live Countdowns</h1>
+      </header>
+      <noscript><p class="countdown-note">Live countdowns require JavaScript.</p></noscript>
+      <div class="countdown-grid">
+        <article class="countdown-card unwrapping-card">
+          <h2>Unwrapping Times</h2>
+          <div class="unwrapping-row" data-unwrapping="0">
+            <h3>Day 1</h3>
+            <p class="countdown-value" data-countdown role="timer" aria-live="off">00d 00h 00m 00s</p>
+            <div class="countdown-status">
+              <span class="countdown-label">Status</span>
+              <span class="status-pill is-live" data-status role="status">Happening Right Now</span>
+            </div>
+          </div>
+          <div class="unwrapping-row" data-unwrapping="1">
+            <h3>Day 2</h3>
+            <p class="countdown-value" data-countdown role="timer" aria-live="off">00d 00h 00m 00s</p>
+            <div class="countdown-status">
+              <span class="countdown-label">Status</span>
+              <span class="status-pill is-unavailable" data-status role="status">Unavailable</span>
+            </div>
+          </div>
+          <div class="unwrapping-row" data-unwrapping="2">
+            <h3>Day 3</h3>
+            <p class="countdown-value" data-countdown role="timer" aria-live="off">00d 00h 00m 00s</p>
+            <div class="countdown-status">
+              <span class="countdown-label">Status</span>
+              <span class="status-pill is-unavailable" data-status role="status">Unavailable</span>
+            </div>
+          </div>
+        </article>
+        <article class="countdown-card">
+          <h2>New Giftbox Wrapping Reset</h2>
+          <p class="countdown-label">Daily reset</p>
+          <p class="countdown-value" id="gift-countdown" role="timer" aria-live="off">00h 00m 00s</p>
+          <div class="gift-summary">
+            <span class="countdown-label">Current Gift</span>
+            <strong id="current-gift">6</strong>
+          </div>
+          <p class="countdown-note" id="gift-reference-note" hidden>Gift schedule reference is provisional.</p>
+        </article>
+        <article class="countdown-card">
+          <h2>Concert Rerun Reset</h2>
+          <p class="countdown-value" id="concert-countdown" role="timer" aria-live="off">57m 40s</p>
+          <div class="countdown-status concert-status">
+            <span class="countdown-label">Status</span>
+            <span class="status-pill is-unavailable" id="concert-status" role="status">Unavailable</span>
+          </div>
+          <p class="countdown-note" id="concert-reference-note" hidden>Concert reference is provisional.</p>
+        </article>
+      </div>
+      <aside class="countdown-notice">
+        <p>Live Countdown may be off by 5-10 seconds from the actual</p>
+      </aside>
+    </section>
   </main>
 </body>
 </html>
