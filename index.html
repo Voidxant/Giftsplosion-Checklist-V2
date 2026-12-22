@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giftsplosion Checklist v2</title>
+  <link rel="stylesheet" href="fonts/boblox-classic.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="title-box">
+      <h1>Giftsplosion Checklist</h1>
+      <p class="subtitle">by Voidxant</p>
+      <div class="progress-summary">
+        <span class="progress-count"></span>
+        <div class="progress-track" aria-hidden="true"><span class="progress-fill"></span></div>
+        <img class="finish-character" src="roblox-character.png" alt="" aria-hidden="true">
+      </div>
+    </header>
+
+    <form class="checklist" autocomplete="on">
+      <input type="radio" name="game-info" id="info-none" hidden>
+      <section class="category unfinished-category" aria-labelledby="unfinished-heading">
+        <h2 class="category-heading" id="unfinished-heading">Unfinished</h2>
+        <div class="empty-state unfinished-empty">
+          <p class="done-message">Your done!</p>
+          <div class="reset-row"><button type="reset">Reset?</button></div>
+        </div>
+        <div class="unfinished-games">
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-01" aria-label="Adopt Me!" name="game-01"> <span class="game-name">Adopt Me!</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=KcBMHnMXIR4" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Adopt Me! tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/920587237" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Adopt Me! on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-01" aria-controls="details-01">
+            <label class="info-button" for="info-01"><span aria-hidden="true">?</span><span class="sr-only">Information for Adopt Me!</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Adopt Me!</span></label>
+            <div class="game-details" id="details-01">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the Christmas event area.</li>
+                <li>Participate in holiday minigames.</li>
+                <li>Earn Gingerbread from the minigames.</li>
+                <li>Accumulate 10,000 Gingerbread.</li>
+                <li>Claim the quest reward.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-02" aria-label="Adventure Time RPG" name="game-02"> <span class="game-name">Adventure Time RPG</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=31z0BiK-aY8" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Adventure Time RPG tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/118915268278945" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Adventure Time RPG on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-02" aria-controls="details-02">
+            <label class="info-button" for="info-02"><span aria-hidden="true">?</span><span class="sr-only">Information for Adventure Time RPG</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Adventure Time RPG</span></label>
+            <div class="game-details" id="details-02">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter World 1 on Easy difficulty.</li>
+                <li>Find the first Present of Ooo.</li>
+                <li>Enter World 1 on Medium difficulty.</li>
+                <li>Defeat the first boss.</li>
+                <li>Find the second Present of Ooo.</li>
+                <li>Enter the Dungeon of the Crystal Eye on Easy.</li>
+                <li>Find the third Present of Ooo.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-03" aria-label="Animal Hospital" name="game-03"> <span class="game-name">Animal Hospital</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=sFXgW4DxEt8" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Animal Hospital tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/78515283254292" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Animal Hospital on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-03" aria-controls="details-03">
+            <label class="info-button" for="info-03"><span aria-hidden="true">?</span><span class="sr-only">Information for Animal Hospital</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Animal Hospital</span></label>
+            <div class="game-details" id="details-03">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the Giftsplosion event section.</li>
+                <li>Start the gift-protection activity.</li>
+                <li>Throw snowballs at approaching penguins.</li>
+                <li>Prevent the penguins from stealing all five gifts.</li>
+                <li>Survive the 10-minute shift.</li>
+                <li>Defeat the penguin boss.</li>
+                <li>Complete another shift.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-04" aria-label="Ball vs Ball" name="game-04"> <span class="game-name">Ball vs Ball</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=GtnMgs1lO3k" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Ball vs Ball tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/96510596525082" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Ball vs Ball on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-04" aria-controls="details-04">
+            <label class="info-button" for="info-04"><span aria-hidden="true">?</span><span class="sr-only">Information for Ball vs Ball</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Ball vs Ball</span></label>
+            <div class="game-details" id="details-04">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the game.</li>
+                <li>Participate in matches.</li>
+                <li>Win the required number of rounds.</li>
+                <li>Receive the Giftsplosion badge.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-05" aria-label="Bubble Gum Simulator" name="game-05"> <span class="game-name">Bubble Gum Simulator</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=wPPkYuBB_AE" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Bubble Gum Simulator tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/85896571713843" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Bubble Gum Simulator on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-05" aria-controls="details-05">
+            <label class="info-button" for="info-05"><span aria-hidden="true">?</span><span class="sr-only">Information for Bubble Gum Simulator</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Bubble Gum Simulator</span></label>
+            <div class="game-details" id="details-05">
+              <h3>Task</h3>
+              <ol>
+                <li>Talk to the Christmas Robot at the Factory.</li>
+                <li>Accept its quest.</li>
+                <li>Find 20 green presents.</li>
+                <li>Travel to Winter World.</li>
+                <li>Deliver the presents to 20 different cabins.</li>
+                <li>Return to the main world.</li>
+                <li>Reach the clouds.</li>
+                <li>Collect three Giant Golden Gifts.</li>
+                <li>Return to the Christmas Robot.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-06" aria-label="Build a Bakery" name="game-06"> <span class="game-name">Build a Bakery</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=6l3qqF0nYAw" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Build a Bakery tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/113450637321433" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Build a Bakery on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-06" aria-controls="details-06">
+            <label class="info-button" for="info-06"><span aria-hidden="true">?</span><span class="sr-only">Information for Build a Bakery</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Build a Bakery</span></label>
+            <div class="game-details" id="details-06">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the Giftsplosion area in the market.</li>
+                <li>Find and talk to Holly.</li>
+                <li>Unlock eight recipes to reach the third stage.</li>
+                <li>Bake 10 items of any kind.</li>
+                <li>Place all 10 baked goods on Holly's table.</li>
+                <li>Take a photograph.</li>
+                <li>Talk to Holly again.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-07" aria-label="Caramel" name="game-07"> <span class="game-name">Caramel</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=2FxHdJ_1zNc" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Caramel tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/120919334665902" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Caramel on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-07" aria-controls="details-07">
+            <label class="info-button" for="info-07"><span aria-hidden="true">?</span><span class="sr-only">Information for Caramel</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Caramel</span></label>
+            <div class="game-details" id="details-07">
+              <h3>Task</h3>
+              <ol>
+                <li>Find Captain Walnut's mail at your plot.</li>
+                <li>Open the mail.</li>
+                <li>Talk to Captain Walnut.</li>
+                <li>Go to the workshop bench.</li>
+                <li>Wrap four presents.</li>
+                <li>Load all four presents onto the sled.</li>
+                <li>Deliver the presents using the sled.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-08" aria-label="Dragon Adventures" name="game-08"> <span class="game-name">Dragon Adventures</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=wtcZZeUSBUc" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Dragon Adventures tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/3475397644" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Dragon Adventures on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-08" aria-controls="details-08">
+            <label class="info-button" for="info-08"><span aria-hidden="true">?</span><span class="sr-only">Information for Dragon Adventures</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Dragon Adventures</span></label>
+            <div class="game-details" id="details-08">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter Winter Wonderland.</li>
+                <li>Complete Santa's Helper.</li>
+                <li>Complete Gingerbread Baker.</li>
+                <li>Complete Nutcracker.</li>
+                <li>Return to the Christmas tree.</li>
+                <li>Place the required topper on the tree.</li>
+                <li>Collect the present underneath it.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-09" aria-label="Dress to Impress" name="game-09"> <span class="game-name">Dress to Impress</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=AQCNi4vx7Lk" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Dress to Impress tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/15101393044" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Dress to Impress on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-09" aria-controls="details-09">
+            <label class="info-button" for="info-09"><span aria-hidden="true">?</span><span class="sr-only">Information for Dress to Impress</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Dress to Impress</span></label>
+            <div class="game-details" id="details-09">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the Giftsplosion area.</li>
+                <li>Board the Christmas train.</li>
+                <li>Start the special course.</li>
+                <li>Ride through the required wreaths.</li>
+                <li>Avoid obstacles along the route.</li>
+                <li>Finish the course.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-10" aria-label="Grow a Garden" name="game-10"> <span class="game-name">Grow a Garden</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=qzIIYoCjdJY" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Grow a Garden tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/126884695634066" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Grow a Garden on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-10" aria-controls="details-10">
+            <label class="info-button" for="info-10"><span aria-hidden="true">?</span><span class="sr-only">Information for Grow a Garden</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Grow a Garden</span></label>
+            <div class="game-details" id="details-10">
+              <h3>Task</h3>
+              <ol>
+                <li>Find Ginger in the event area.</li>
+                <li>Obtain festive seeds.</li>
+                <li>Plant and grow festive crops.</li>
+                <li>Harvest the required festive fruits.</li>
+                <li>Give Ginger 30 kg of festive fruits.</li>
+                <li>Find 10 Christmas ornaments scattered around the map.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-11" aria-label="Huss Valley" name="game-11"> <span class="game-name">Huss Valley</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=n7mGjopabGk" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Huss Valley tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/107535308163741" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Huss Valley on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-11" aria-controls="details-11">
+            <label class="info-button" for="info-11"><span aria-hidden="true">?</span><span class="sr-only">Information for Huss Valley</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Huss Valley</span></label>
+            <div class="game-details" id="details-11">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the Giftsplosion event.</li>
+                <li>Find Santa's sleigh in the lobby.</li>
+                <li>Ride the sleigh.</li>
+                <li>Drop presents from the sleigh.</li>
+                <li>Enter matches.</li>
+                <li>Revive three teammates.</li>
+                <li>Open the Quests menu.</li>
+                <li>Navigate to Giftsplosion and claim the reward.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-12" aria-label="Illegal Soccer" name="game-12"> <span class="game-name">Illegal Soccer</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=fwEa15uMYEY" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Illegal Soccer tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/126987974021910" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Illegal Soccer on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-12" aria-controls="details-12">
+            <label class="info-button" for="info-12"><span aria-hidden="true">?</span><span class="sr-only">Information for Illegal Soccer</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Illegal Soccer</span></label>
+            <div class="game-details" id="details-12">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the game.</li>
+                <li>Complete the tutorial.</li>
+                <li>Participate in matches.</li>
+                <li>Find mystery boxes that spawn power-ups.</li>
+                <li>Obtain a power-up.</li>
+                <li>Hit five different players using abilities from power-ups.</li>
+                <li>Complete a match.</li>
+                <li>Give the required item to another player.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-13" aria-label="Ink Game" name="game-13"> <span class="game-name">Ink Game</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=rAzUfl7WXlc" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Ink Game tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/99567941238278" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Ink Game on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-13" aria-controls="details-13">
+            <label class="info-button" for="info-13"><span aria-hidden="true">?</span><span class="sr-only">Information for Ink Game</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Ink Game</span></label>
+            <div class="game-details" id="details-13">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the game.</li>
+                <li>Join Red Light, Green Light.</li>
+                <li>Explore the sides of the minigame map.</li>
+                <li>Find the scattered Christmas ornaments.</li>
+                <li>Collect three ornaments.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-14" aria-label="Keyboard Escape" name="game-14"> <span class="game-name">Keyboard Escape</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=Uv5gwX8fjmc" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Keyboard Escape tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/95082159892680" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Keyboard Escape on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-14" aria-controls="details-14">
+            <label class="info-button" for="info-14"><span aria-hidden="true">?</span><span class="sr-only">Information for Keyboard Escape</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Keyboard Escape</span></label>
+            <div class="game-details" id="details-14">
+              <h3>Task</h3>
+              <ol>
+                <li>Talk to Builderman.</li>
+                <li>Claim the free Advent decorations.</li>
+                <li>Decorate Builderman's Christmas tree using the required decorations.</li>
+                <li>Find the gifts scattered around the cottage.</li>
+                <li>Press three Win buttons in the lobby.</li>
+                <li>Burn an extra item in the cottage fireplace.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-15" aria-label="KPop Demon Hunters" name="game-15"> <span class="game-name">KPop Demon Hunters</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=IOMCbg6vgOg" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s KPop Demon Hunters tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/118806061296143" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open KPop Demon Hunters on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-15" aria-controls="details-15">
+            <label class="info-button" for="info-15"><span aria-hidden="true">?</span><span class="sr-only">Information for KPop Demon Hunters</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for KPop Demon Hunters</span></label>
+            <div class="game-details" id="details-15">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter Gift Rush.</li>
+                <li>Explore the map and locate presents.</li>
+                <li>Collect 15 presents.</li>
+                <li>Find and defeat demons.</li>
+                <li>Defeat 15 demons.</li>
+                <li>Locate fans around the map.</li>
+                <li>Deliver 15 gifts to fans.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-16" aria-label="Murderers VS Sheriffs" name="game-16"> <span class="game-name">Murderers VS Sheriffs</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=wKTELaX7eSM" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Murderers VS Sheriffs tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/135856908115931" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Murderers VS Sheriffs on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-16" aria-controls="details-16">
+            <label class="info-button" for="info-16"><span aria-hidden="true">?</span><span class="sr-only">Information for Murderers VS Sheriffs</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Murderers VS Sheriffs</span></label>
+            <div class="game-details" id="details-16">
+              <h3>Task</h3>
+              <ol>
+                <li>Join a match.</li>
+                <li>Explore the map.</li>
+                <li>Locate Christmas presents.</li>
+                <li>Collect presents scattered around the map.</li>
+                <li>Repeat across multiple rounds.</li>
+                <li>Accumulate 50 presents.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-17" aria-label="NBA Champions Basketball" name="game-17"> <span class="game-name">NBA Champions Basketball</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=fX9rA8i9vy4" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s NBA Champions Basketball tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/101271234790940" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open NBA Champions Basketball on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-17" aria-controls="details-17">
+            <label class="info-button" for="info-17"><span aria-hidden="true">?</span><span class="sr-only">Information for NBA Champions Basketball</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for NBA Champions Basketball</span></label>
+            <div class="game-details" id="details-17">
+              <h3>Task</h3>
+              <ol>
+                <li>Join a basketball match.</li>
+                <li>Participate in team scoring.</li>
+                <li>Score points through normal gameplay.</li>
+                <li>Continue playing until your team accumulates 50 points.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-18" aria-label="Pet Simulator 99!" name="game-18"> <span class="game-name">Pet Simulator 99!</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=efZCxwJJ2F8" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Pet Simulator 99! tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/8737899170" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Pet Simulator 99! on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-18" aria-controls="details-18">
+            <label class="info-button" for="info-18"><span aria-hidden="true">?</span><span class="sr-only">Information for Pet Simulator 99!</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Pet Simulator 99!</span></label>
+            <div class="game-details" id="details-18">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the Christmas RNG event near spawn.</li>
+                <li>Roll 100 pets.</li>
+                <li>Purchase an upgrade.</li>
+                <li>Accumulate 45,000 tokens.</li>
+                <li>Unlock the Peppermint Factory.</li>
+                <li>Assign a pet to a workstation.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-19" aria-label="Pet Store Tycoon" name="game-19"> <span class="game-name">Pet Store Tycoon</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=kd3ZDzTt-E0" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Pet Store Tycoon tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/118845698633260" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Pet Store Tycoon on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-19" aria-controls="details-19">
+            <label class="info-button" for="info-19"><span aria-hidden="true">?</span><span class="sr-only">Information for Pet Store Tycoon</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Pet Store Tycoon</span></label>
+            <div class="game-details" id="details-19">
+              <h3>Task</h3>
+              <ol>
+                <li>Find the Giftsplosion event area.</li>
+                <li>Press Start Event.</li>
+                <li>Locate the mailboxes.</li>
+                <li>Answer the letters and follow their requests.</li>
+                <li>Go to the workshop.</li>
+                <li>Build toys.</li>
+                <li>Wrap the toys.</li>
+                <li>Board Santa's sleigh.</li>
+                <li>Deliver presents through chimneys.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-20" aria-label="Pixel Blade" name="game-20"> <span class="game-name">Pixel Blade</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=uelof6MBfcI" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Pixel Blade tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/18172550962" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Pixel Blade on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-20" aria-controls="details-20">
+            <label class="info-button" for="info-20"><span aria-hidden="true">?</span><span class="sr-only">Information for Pixel Blade</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Pixel Blade</span></label>
+            <div class="game-details" id="details-20">
+              <h3>Task</h3>
+              <ol>
+                <li>Find the Giftsplosion event area.</li>
+                <li>Start the special Frost King Invasion.</li>
+                <li>Complete the village objectives.</li>
+                <li>Defend the Christmas tree.</li>
+                <li>Defeat 30 Frost Invaders.</li>
+                <li>Survive until Wave 5.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-21" aria-label="RIVALS" name="game-21"> <span class="game-name">RIVALS</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=uvL2nbxprss" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s RIVALS tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/17625359962" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open RIVALS on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-21" aria-controls="details-21">
+            <label class="info-button" for="info-21"><span aria-hidden="true">?</span><span class="sr-only">Information for RIVALS</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for RIVALS</span></label>
+            <div class="game-details" id="details-21">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter RIVALS.</li>
+                <li>Queue for a Duel.</li>
+                <li>Obtain 10 eliminations.</li>
+                <li>Win at least one Duel.</li>
+                <li>Complete the required objectives.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-22" aria-label="RUNAWAYS" name="game-22"> <span class="game-name">RUNAWAYS</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=ruF5HYqZsyw" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s RUNAWAYS tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/118418618261207" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open RUNAWAYS on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-22" aria-controls="details-22">
+            <label class="info-button" for="info-22"><span aria-hidden="true">?</span><span class="sr-only">Information for RUNAWAYS</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for RUNAWAYS</span></label>
+            <div class="game-details" id="details-22">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the Giftsplosion area.</li>
+                <li>Start Christmas mode.</li>
+                <li>Explore houses and collect loot.</li>
+                <li>Find presents.</li>
+                <li>Sell 10 presents at the pawn shop.</li>
+                <li>Purchase upgrades using your earnings.</li>
+                <li>Progress through the Christmas mode.</li>
+                <li>Defeat the third boss.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-23" aria-label="Sail Me!" name="game-23"> <span class="game-name">Sail Me!</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=uM90gAvJ0Vw" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Sail Me! tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/124159981366805" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Sail Me! on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-23" aria-controls="details-23">
+            <label class="info-button" for="info-23"><span aria-hidden="true">?</span><span class="sr-only">Information for Sail Me!</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Sail Me!</span></label>
+            <div class="game-details" id="details-23">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the Giftsplosion area.</li>
+                <li>Set sail.</li>
+                <li>Find other players' ships.</li>
+                <li>Fire your presents toward other ships.</li>
+                <li>Give away 15 presents.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-24" aria-label="Sniper Duels" name="game-24"> <span class="game-name">Sniper Duels</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=OWvdhlfu9Xc" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Sniper Duels tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/109397169461300" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Sniper Duels on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-24" aria-controls="details-24">
+            <label class="info-button" for="info-24"><span aria-hidden="true">?</span><span class="sr-only">Information for Sniper Duels</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Sniper Duels</span></label>
+            <div class="game-details" id="details-24">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter SNIPER DUELS.</li>
+                <li>Press the Giftsplosion button at the bottom-left.</li>
+                <li>Start the special mission.</li>
+                <li>Win the 6v6 match.</li>
+                <li>Progress to the 4v4 match against powered-up enemies.</li>
+                <li>Defeat the enemies.</li>
+                <li>Fight the Santa boss.</li>
+                <li>Defeat Santa to finish the mission.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-25" aria-label="Steal a Brainrot" name="game-25"> <span class="game-name">Steal a Brainrot</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=lN12f6ChckM" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Steal a Brainrot tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/109983668079237" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Steal a Brainrot on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-25" aria-controls="details-25">
+            <label class="info-button" for="info-25"><span aria-hidden="true">?</span><span class="sr-only">Information for Steal a Brainrot</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Steal a Brainrot</span></label>
+            <div class="game-details" id="details-25">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the Christmas event area.</li>
+                <li>Locate the Christmas Fuse Machine.</li>
+                <li>Select four Brainrots.</li>
+                <li>Place all four into the machine.</li>
+                <li>Start the fusion.</li>
+                <li>Wait approximately 30 minutes.</li>
+                <li>Return to the machine.</li>
+                <li>Claim the fused reward.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-26" aria-label="Steal An Egg" name="game-26"> <span class="game-name">Steal An Egg</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=btKP30UugDQ" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Steal An Egg tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/107778070777162" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Steal An Egg on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-26" aria-controls="details-26">
+            <label class="info-button" for="info-26"><span aria-hidden="true">?</span><span class="sr-only">Information for Steal An Egg</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Steal An Egg</span></label>
+            <div class="game-details" id="details-26">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter Steal An Egg.</li>
+                <li>Locate the Christmas event button at the bottom-right.</li>
+                <li>Open the Christmas event.</li>
+                <li>Access the racing activity.</li>
+                <li>Choose to race against bots or players.</li>
+                <li>Win three races.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-27" aria-label="Storage Hunters" name="game-27"> <span class="game-name">Storage Hunters</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=laX4HAlLNUA" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Storage Hunters tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/98800969324557" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Storage Hunters on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-27" aria-controls="details-27">
+            <label class="info-button" for="info-27"><span aria-hidden="true">?</span><span class="sr-only">Information for Storage Hunters</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Storage Hunters</span></label>
+            <div class="game-details" id="details-27">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the game.</li>
+                <li>Drive to the Giftsplosion event area.</li>
+                <li>Find and talk to the elf.</li>
+                <li>Participate in storage-unit auctions.</li>
+                <li>Win the required storage units.</li>
+                <li>Recover the elf's seven missing items.</li>
+                <li>Return to the elf.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-28" aria-label="Tap Simulator REBORN" name="game-28"> <span class="game-name">Tap Simulator REBORN</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=svXySChc2ow" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s Tap Simulator REBORN tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/72858262610964" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open Tap Simulator REBORN on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-28" aria-controls="details-28">
+            <label class="info-button" for="info-28"><span aria-hidden="true">?</span><span class="sr-only">Information for Tap Simulator REBORN</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for Tap Simulator REBORN</span></label>
+            <div class="game-details" id="details-28">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter the Christmas world.</li>
+                <li>Collect Christmas coins by tapping.</li>
+                <li>Purchase and hatch five Elf Eggs.</li>
+                <li>Rebirth five times.</li>
+                <li>Visit Santa's workshop.</li>
+                <li>Open the required eggs.</li>
+                <li>Paint the eggs.</li>
+                <li>Gift-wrap the eggs.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="game">
+            <label class="task-label"><input class="task-check" type="checkbox" id="game-29" aria-label="untitled boxing game" name="game-29"> <span class="game-name">untitled boxing game</span></label>
+            <div class="game-links">
+              <a href="https://www.youtube.com/watch?v=JTtPNuu4MpM" target="_blank" rel="noopener" title="Conor3D tutorial on YouTube" aria-label="Watch Conor3D’s untitled boxing game tutorial on YouTube (opens in a new tab)"><img src="youtube.png" alt="" width="18" height="18"></a>
+              <a href="https://www.roblox.com/games/13621938427" target="_blank" rel="noopener" title="Open game on Roblox" aria-label="Open untitled boxing game on Roblox (opens in a new tab)"><img src="roblox.png" alt="" width="18" height="18"></a>
+            </div>
+            <input class="info-toggle" type="radio" name="game-info" id="info-29" aria-controls="details-29">
+            <label class="info-button" for="info-29"><span aria-hidden="true">?</span><span class="sr-only">Information for untitled boxing game</span></label>
+            <label class="info-close" for="info-none"><span aria-hidden="true">?</span><span class="sr-only">Close information for untitled boxing game</span></label>
+            <div class="game-details" id="details-29">
+              <h3>Task</h3>
+              <ol>
+                <li>Enter Untitled Boxing Game.</li>
+                <li>Queue for matches.</li>
+                <li>Fight opponents.</li>
+                <li>Knock down opponents.</li>
+                <li>Accumulate five knockdowns.</li>
+                <li>Complete the required matches.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="category finished-category" aria-labelledby="finished-heading">
+        <h2 class="category-heading" id="finished-heading">Finished</h2>
+        <p class="empty-state finished-empty">No finished games yet</p>
+        <div class="finished-games">
+          <label class="finished-task finished-01" for="game-01"><span class="finished-check" aria-hidden="true"></span><span>Adopt Me!</span></label>
+          <label class="finished-task finished-02" for="game-02"><span class="finished-check" aria-hidden="true"></span><span>Adventure Time RPG</span></label>
+          <label class="finished-task finished-03" for="game-03"><span class="finished-check" aria-hidden="true"></span><span>Animal Hospital</span></label>
+          <label class="finished-task finished-04" for="game-04"><span class="finished-check" aria-hidden="true"></span><span>Ball vs Ball</span></label>
+          <label class="finished-task finished-05" for="game-05"><span class="finished-check" aria-hidden="true"></span><span>Bubble Gum Simulator</span></label>
+          <label class="finished-task finished-06" for="game-06"><span class="finished-check" aria-hidden="true"></span><span>Build a Bakery</span></label>
+          <label class="finished-task finished-07" for="game-07"><span class="finished-check" aria-hidden="true"></span><span>Caramel</span></label>
+          <label class="finished-task finished-08" for="game-08"><span class="finished-check" aria-hidden="true"></span><span>Dragon Adventures</span></label>
+          <label class="finished-task finished-09" for="game-09"><span class="finished-check" aria-hidden="true"></span><span>Dress to Impress</span></label>
+          <label class="finished-task finished-10" for="game-10"><span class="finished-check" aria-hidden="true"></span><span>Grow a Garden</span></label>
+          <label class="finished-task finished-11" for="game-11"><span class="finished-check" aria-hidden="true"></span><span>Huss Valley</span></label>
+          <label class="finished-task finished-12" for="game-12"><span class="finished-check" aria-hidden="true"></span><span>Illegal Soccer</span></label>
+          <label class="finished-task finished-13" for="game-13"><span class="finished-check" aria-hidden="true"></span><span>Ink Game</span></label>
+          <label class="finished-task finished-14" for="game-14"><span class="finished-check" aria-hidden="true"></span><span>Keyboard Escape</span></label>
+          <label class="finished-task finished-15" for="game-15"><span class="finished-check" aria-hidden="true"></span><span>KPop Demon Hunters</span></label>
+          <label class="finished-task finished-16" for="game-16"><span class="finished-check" aria-hidden="true"></span><span>Murderers VS Sheriffs</span></label>
+          <label class="finished-task finished-17" for="game-17"><span class="finished-check" aria-hidden="true"></span><span>NBA Champions Basketball</span></label>
+          <label class="finished-task finished-18" for="game-18"><span class="finished-check" aria-hidden="true"></span><span>Pet Simulator 99!</span></label>
+          <label class="finished-task finished-19" for="game-19"><span class="finished-check" aria-hidden="true"></span><span>Pet Store Tycoon</span></label>
+          <label class="finished-task finished-20" for="game-20"><span class="finished-check" aria-hidden="true"></span><span>Pixel Blade</span></label>
+          <label class="finished-task finished-21" for="game-21"><span class="finished-check" aria-hidden="true"></span><span>RIVALS</span></label>
+          <label class="finished-task finished-22" for="game-22"><span class="finished-check" aria-hidden="true"></span><span>RUNAWAYS</span></label>
+          <label class="finished-task finished-23" for="game-23"><span class="finished-check" aria-hidden="true"></span><span>Sail Me!</span></label>
+          <label class="finished-task finished-24" for="game-24"><span class="finished-check" aria-hidden="true"></span><span>Sniper Duels</span></label>
+          <label class="finished-task finished-25" for="game-25"><span class="finished-check" aria-hidden="true"></span><span>Steal a Brainrot</span></label>
+          <label class="finished-task finished-26" for="game-26"><span class="finished-check" aria-hidden="true"></span><span>Steal An Egg</span></label>
+          <label class="finished-task finished-27" for="game-27"><span class="finished-check" aria-hidden="true"></span><span>Storage Hunters</span></label>
+          <label class="finished-task finished-28" for="game-28"><span class="finished-check" aria-hidden="true"></span><span>Tap Simulator REBORN</span></label>
+          <label class="finished-task finished-29" for="game-29"><span class="finished-check" aria-hidden="true"></span><span>untitled boxing game</span></label>
+        </div>
+      </section>
+    </form>
+  </main>
+</body>
+</html>
+

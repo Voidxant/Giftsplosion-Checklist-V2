@@ -1,0 +1,561 @@
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("fonts/SourceSansPro-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("fonts/SourceSansPro-Semibold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("fonts/SourceSansPro-Bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Boblox Classic", "Source Sans Pro", Arial, Helvetica, sans-serif;
+  color: #161616;
+  background: #20252b;
+  background-image: linear-gradient(rgba(15, 20, 28, 0.34), rgba(15, 20, 28, 0.56)), url("background-giftsplosion.png");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.page {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 40px 0 64px;
+  /* Each checked game contributes one to the progress total. */
+  --completed: calc(
+    var(--done-01, 0) +
+    var(--done-02, 0) +
+    var(--done-03, 0) +
+    var(--done-04, 0) +
+    var(--done-05, 0) +
+    var(--done-06, 0) +
+    var(--done-07, 0) +
+    var(--done-08, 0) +
+    var(--done-09, 0) +
+    var(--done-10, 0) +
+    var(--done-11, 0) +
+    var(--done-12, 0) +
+    var(--done-13, 0) +
+    var(--done-14, 0) +
+    var(--done-15, 0) +
+    var(--done-16, 0) +
+    var(--done-17, 0) +
+    var(--done-18, 0) +
+    var(--done-19, 0) +
+    var(--done-20, 0) +
+    var(--done-21, 0) +
+    var(--done-22, 0) +
+    var(--done-23, 0) +
+    var(--done-24, 0) +
+    var(--done-25, 0) +
+    var(--done-26, 0) +
+    var(--done-27, 0) +
+    var(--done-28, 0) +
+    var(--done-29, 0)
+  );
+  counter-reset: completed var(--completed);
+}
+
+/* CSS-only progress tracking. Keep one rule per task checkbox. */
+.page:has(#game-01:checked) { --done-01: 1; }
+.page:has(#game-02:checked) { --done-02: 1; }
+.page:has(#game-03:checked) { --done-03: 1; }
+.page:has(#game-04:checked) { --done-04: 1; }
+.page:has(#game-05:checked) { --done-05: 1; }
+.page:has(#game-06:checked) { --done-06: 1; }
+.page:has(#game-07:checked) { --done-07: 1; }
+.page:has(#game-08:checked) { --done-08: 1; }
+.page:has(#game-09:checked) { --done-09: 1; }
+.page:has(#game-10:checked) { --done-10: 1; }
+.page:has(#game-11:checked) { --done-11: 1; }
+.page:has(#game-12:checked) { --done-12: 1; }
+.page:has(#game-13:checked) { --done-13: 1; }
+.page:has(#game-14:checked) { --done-14: 1; }
+.page:has(#game-15:checked) { --done-15: 1; }
+.page:has(#game-16:checked) { --done-16: 1; }
+.page:has(#game-17:checked) { --done-17: 1; }
+.page:has(#game-18:checked) { --done-18: 1; }
+.page:has(#game-19:checked) { --done-19: 1; }
+.page:has(#game-20:checked) { --done-20: 1; }
+.page:has(#game-21:checked) { --done-21: 1; }
+.page:has(#game-22:checked) { --done-22: 1; }
+.page:has(#game-23:checked) { --done-23: 1; }
+.page:has(#game-24:checked) { --done-24: 1; }
+.page:has(#game-25:checked) { --done-25: 1; }
+.page:has(#game-26:checked) { --done-26: 1; }
+.page:has(#game-27:checked) { --done-27: 1; }
+.page:has(#game-28:checked) { --done-28: 1; }
+.page:has(#game-29:checked) { --done-29: 1; }
+
+.title-box {
+  padding: 26px 24px;
+  border: 2px solid #26212b;
+  border-radius: 16px;
+  background: #fffaf0;
+  box-shadow: 0 5px 0 rgba(20, 18, 26, 0.48), 0 12px 28px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3, button, input {
+  font-family: inherit;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: #665c60;
+  font-size: 0.625rem;
+}
+
+.progress-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+  color: #534a50;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.progress-count::before {
+  content: counter(completed) " finished";
+}
+
+.progress-track {
+  width: min(180px, 30vw);
+  height: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e6dbd5;
+}
+
+.progress-fill {
+  display: block;
+  width: calc(100% * var(--completed) / 29);
+  height: 100%;
+  border-radius: inherit;
+  background: #a13d50;
+  transition: width 180ms ease;
+}
+
+.finish-character {
+  display: block;
+  width: auto;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Each category has its own layout so expanding a task cannot stretch the other. */
+.checklist {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+  align-items: start;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.category {
+  min-width: 0;
+  background: #fffaf0;
+  border: 2px solid #26212b;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.category-heading {
+  padding: 20px 20px 14px;
+  border-bottom: 2px solid #d9c9c1;
+  font-size: 1.65rem;
+  line-height: 1.2;
+}
+
+.game {
+  position: relative;
+  min-height: 44px;
+  padding: 7px 12px;
+  border-bottom: 1px solid #e5d9d1;
+  color: #000;
+  line-height: 1.4;
+}
+
+.task-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 29px;
+  padding-right: 100px;
+  cursor: pointer;
+}
+
+.task-check {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #a13d50;
+  cursor: pointer;
+}
+
+.task-check:focus-visible {
+  outline: 2px solid #a13d50;
+  outline-offset: 3px;
+}
+
+.game:has(.task-check:checked),
+.game:has(.task-check:checked) .task-label {
+  display: contents;
+}
+
+/* Keep the original checkbox usable from its Finished label. */
+.game:has(.task-check:checked) .task-check {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.game:has(.task-check:checked) .game-name,
+.game:has(.task-check:checked) .game-links,
+.game:has(.task-check:checked) .info-toggle,
+.game:has(.task-check:checked) .info-button,
+.game:has(.task-check:checked) .info-close,
+.game:has(.task-check:checked) .game-details {
+  display: none;
+}
+
+/* Radio controls keep one info menu open and reset with the form. */
+.info-toggle,
+.info-button,
+.info-close {
+  position: absolute;
+  top: 7px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+}
+
+.game-links {
+  position: absolute;
+  top: 7px;
+  right: 46px;
+  display: flex;
+  gap: 4px;
+}
+
+.game-links a {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #e0cec7;
+  border-radius: 7px;
+  background: #fffdf8;
+}
+
+.game-links a:hover {
+  border-color: #a13d50;
+}
+
+.game-links a:focus-visible {
+  outline: 2px solid #a13d50;
+  outline-offset: 3px;
+}
+
+.game-links img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.info-toggle {
+  z-index: 1;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.info-button,
+.info-close {
+  display: grid;
+  place-items: center;
+  border: 1px solid #cf9ca4;
+  border-radius: 50%;
+  background: #f5dce0;
+  color: #713344;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.info-close {
+  display: none;
+  z-index: 2;
+  background: #a13d50;
+  color: #fff;
+}
+
+.info-toggle:checked ~ .info-close {
+  display: grid;
+}
+
+.info-toggle:hover + .info-button,
+.info-toggle:checked + .info-button {
+  background: #a13d50;
+  color: #fff;
+}
+
+.info-toggle:focus-visible + .info-button,
+.info-toggle:focus-visible ~ .info-close {
+  outline: 2px solid #a13d50;
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.game-details {
+  display: none;
+  margin: 10px 0 5px 27px;
+  padding: 14px;
+  border: 1px solid #e0cec7;
+  border-radius: 10px;
+  background: #fffdf8;
+  color: #26212b;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.info-toggle:checked ~ .game-details {
+  display: block;
+}
+
+.game-details h3 {
+  margin: 12px 0 4px;
+  font-size: 1rem;
+}
+
+.game-details ol {
+  margin: 4px 0;
+  padding-left: 23px;
+}
+
+.game-details li + li {
+  margin-top: 3px;
+}
+
+/* Finished labels mirror the original checkboxes without JavaScript. */
+.finished-task {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 7px 12px;
+  border-bottom: 1px solid #e5d9d1;
+  color: #737373;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.finished-task > span:last-child {
+  text-decoration: line-through;
+}
+
+.finished-check {
+  position: relative;
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  border: 1px solid #a13d50;
+  border-radius: 3px;
+  background: #a13d50;
+}
+
+.finished-check::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checklist:has(#game-01:checked) .finished-01 { display: flex; }
+.checklist:has(#game-02:checked) .finished-02 { display: flex; }
+.checklist:has(#game-03:checked) .finished-03 { display: flex; }
+.checklist:has(#game-04:checked) .finished-04 { display: flex; }
+.checklist:has(#game-05:checked) .finished-05 { display: flex; }
+.checklist:has(#game-06:checked) .finished-06 { display: flex; }
+.checklist:has(#game-07:checked) .finished-07 { display: flex; }
+.checklist:has(#game-08:checked) .finished-08 { display: flex; }
+.checklist:has(#game-09:checked) .finished-09 { display: flex; }
+.checklist:has(#game-10:checked) .finished-10 { display: flex; }
+.checklist:has(#game-11:checked) .finished-11 { display: flex; }
+.checklist:has(#game-12:checked) .finished-12 { display: flex; }
+.checklist:has(#game-13:checked) .finished-13 { display: flex; }
+.checklist:has(#game-14:checked) .finished-14 { display: flex; }
+.checklist:has(#game-15:checked) .finished-15 { display: flex; }
+.checklist:has(#game-16:checked) .finished-16 { display: flex; }
+.checklist:has(#game-17:checked) .finished-17 { display: flex; }
+.checklist:has(#game-18:checked) .finished-18 { display: flex; }
+.checklist:has(#game-19:checked) .finished-19 { display: flex; }
+.checklist:has(#game-20:checked) .finished-20 { display: flex; }
+.checklist:has(#game-21:checked) .finished-21 { display: flex; }
+.checklist:has(#game-22:checked) .finished-22 { display: flex; }
+.checklist:has(#game-23:checked) .finished-23 { display: flex; }
+.checklist:has(#game-24:checked) .finished-24 { display: flex; }
+.checklist:has(#game-25:checked) .finished-25 { display: flex; }
+.checklist:has(#game-26:checked) .finished-26 { display: flex; }
+.checklist:has(#game-27:checked) .finished-27 { display: flex; }
+.checklist:has(#game-28:checked) .finished-28 { display: flex; }
+.checklist:has(#game-29:checked) .finished-29 { display: flex; }
+
+.checklist:has(#game-01:focus-visible) .finished-01,
+.checklist:has(#game-02:focus-visible) .finished-02,
+.checklist:has(#game-03:focus-visible) .finished-03,
+.checklist:has(#game-04:focus-visible) .finished-04,
+.checklist:has(#game-05:focus-visible) .finished-05,
+.checklist:has(#game-06:focus-visible) .finished-06,
+.checklist:has(#game-07:focus-visible) .finished-07,
+.checklist:has(#game-08:focus-visible) .finished-08,
+.checklist:has(#game-09:focus-visible) .finished-09,
+.checklist:has(#game-10:focus-visible) .finished-10,
+.checklist:has(#game-11:focus-visible) .finished-11,
+.checklist:has(#game-12:focus-visible) .finished-12,
+.checklist:has(#game-13:focus-visible) .finished-13,
+.checklist:has(#game-14:focus-visible) .finished-14,
+.checklist:has(#game-15:focus-visible) .finished-15,
+.checklist:has(#game-16:focus-visible) .finished-16,
+.checklist:has(#game-17:focus-visible) .finished-17,
+.checklist:has(#game-18:focus-visible) .finished-18,
+.checklist:has(#game-19:focus-visible) .finished-19,
+.checklist:has(#game-20:focus-visible) .finished-20,
+.checklist:has(#game-21:focus-visible) .finished-21,
+.checklist:has(#game-22:focus-visible) .finished-22,
+.checklist:has(#game-23:focus-visible) .finished-23,
+.checklist:has(#game-24:focus-visible) .finished-24,
+.checklist:has(#game-25:focus-visible) .finished-25,
+.checklist:has(#game-26:focus-visible) .finished-26,
+.checklist:has(#game-27:focus-visible) .finished-27,
+.checklist:has(#game-28:focus-visible) .finished-28,
+.checklist:has(#game-29:focus-visible) .finished-29 {
+  outline: 2px solid #a13d50;
+  outline-offset: -3px;
+}
+
+.empty-state {
+  display: none;
+  padding: 16px 20px;
+  color: #665c60;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.checklist:not(:has(.task-check:not(:checked))) .unfinished-empty,
+.checklist:not(:has(.task-check:checked)) .finished-empty {
+  display: block;
+}
+
+.done-message {
+  color: #161616;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.reset-row {
+  margin-top: 8px;
+}
+
+.reset-row button {
+  padding: 6px 14px;
+  border: 1px solid #713344;
+  border-radius: 8px;
+  background: #a13d50;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reset-row button:hover {
+  background: #873247;
+}
+
+.reset-row button:focus-visible {
+  outline: 2px solid #a13d50;
+  outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  .checklist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .page {
+    width: calc(100% - 28px);
+    padding-top: 20px;
+  }
+
+  .game-details {
+    margin-left: 0;
+  }
+
+  .progress-summary {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill {
+    transition: none;
+  }
+}
+
