@@ -150,8 +150,8 @@ export default async function robloxBadges(request) {
         return jsonResponse(502, { code: 'roblox-unavailable', message: 'Roblox returned an invalid inventory response.' });
       }
       for (const item of inventory.inventoryItems) {
-        const assetId = item?.assetDetails?.assetId;
-        if (assetId !== undefined) ownedBadgeIds.add(String(assetId));
+        const badgeId = item?.badgeDetails?.badgeId;
+        if (badgeId !== undefined) ownedBadgeIds.add(String(badgeId));
       }
 
       if (!inventory.nextPageToken || inventory.inventoryItems.length === 0) break;
