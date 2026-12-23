@@ -1,4 +1,12 @@
 @font-face {
+  font-family: "Crest Display";
+  src: url("fonts/CrestDisplay-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Source Sans Pro";
   src: url("fonts/SourceSansPro-Regular.otf") format("opentype");
   font-style: normal;
@@ -129,12 +137,6 @@ h1 {
   font-size: clamp(2rem, 5vw, 3.5rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
-}
-
-.subtitle {
-  margin-top: 4px;
-  color: #665c60;
-  font-size: 0.625rem;
 }
 
 .progress-summary {
@@ -536,17 +538,40 @@ h1 {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: #fffaf0;
+  background: #007e92;
   border-bottom: 2px solid #26212b;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
 }
 
+.nav-heading {
+  padding: 12px 14px 0;
+  text-align: center;
+}
+
+.nav-heading h1 {
+  color: #fff;
+  font-family: "Crest Display", Georgia, serif;
+  font-size: clamp(1.4rem, 3.5vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.15;
+}
+
+.nav-heading h1 span {
+  color: #fff;
+  font-family: "Boblox Classic", "Source Sans Pro", Arial, sans-serif;
+  font-size: clamp(0.75rem, 0.48em, 1.05rem);
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
 .nav-tabs {
   display: flex;
-  gap: 8px;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 48px);
   width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 8px 0;
+  padding: 8px 0 12px;
 }
 
 .nav-tab {
@@ -597,6 +622,40 @@ h1 {
   border-radius: 16px;
   background: #fffaf0;
   box-shadow: 0 5px 0 rgba(20, 18, 26, 0.48), 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.concert-card {
+  align-self: start;
+  position: relative;
+}
+
+.concert-card.is-closed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: rgba(42, 38, 44, 0.48);
+  pointer-events: none;
+}
+
+.concert-closed-message {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 10px 20px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #26212b;
+  border-radius: 10px;
+  background: #fffaf0;
+  color: #26212b;
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  line-height: 1.2;
+  text-align: center;
+  pointer-events: none;
 }
 
 .countdown-card h2 {
@@ -816,7 +875,6 @@ h1 {
   }
 
   .nav-tab {
-    flex: 1;
     padding: 7px 8px;
     font-size: 0.875rem;
     white-space: nowrap;

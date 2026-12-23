@@ -87,6 +87,7 @@ globalThis.GiftsplosionCountdown = (() => {
   }
 
   function concertState(now, reference, schedule) {
+    if (schedule.enabled === false) return { live: false, remaining: 0 };
     if (!Number.isFinite(schedule.waitingSeconds) || !Number.isFinite(schedule.concertSeconds) ||
         schedule.waitingSeconds <= 0 || schedule.concertSeconds <= 0) throw new Error('Invalid concert durations');
     const concertLength = schedule.concertSeconds * 1000;

@@ -31,6 +31,9 @@ const giftCountdown = document.getElementById('gift-countdown');
 const currentGift = document.getElementById('current-gift');
 const concertCountdown = document.getElementById('concert-countdown');
 const concertStatus = document.getElementById('concert-status');
+const concertCard = document.querySelector('.concert-card');
+const concertClosedMessage = document.getElementById('concert-closed-message');
+const concertEnabled = schedule.concert.enabled !== false;
 const invalidSchedules = new Set();
 
 function calculateSchedule(name, calculate) {
@@ -49,12 +52,16 @@ const targets = schedule.unwrapping.map((day) =>
     day.startsAt === null ? null : countdown.localTimestamp(day.startsAt, schedule.timeZone)
   )
 );
-const concertReference = calculateSchedule('Concert', () =>
-  countdown.localTimestamp(schedule.concert.referenceConcertStart, schedule.timeZone)
-);
+const concertReference = concertEnabled
+  ? calculateSchedule('Concert', () =>
+      countdown.localTimestamp(schedule.concert.referenceConcertStart, schedule.timeZone)
+    )
+  : null;
 
 document.getElementById('gift-reference-note').hidden = schedule.giftbox.confirmed;
-document.getElementById('concert-reference-note').hidden = schedule.concert.confirmed;
+document.getElementById('concert-reference-note').hidden = !concertEnabled || schedule.concert.confirmed;
+concertCard.classList.toggle('is-closed', !concertEnabled);
+concertClosedMessage.hidden = concertEnabled;
 rows.forEach((row, index) => {
   row.querySelector('h3').textContent = schedule.unwrapping[index].label;
 });

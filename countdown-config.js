@@ -16,6 +16,8 @@ globalThis.GiftsplosionSchedule = {
     confirmed: true
   },
   concert: {
+    // Set to true to restore the live countdown when the concert returns.
+    enabled: false,
     // A concert START, repeated every waiting + concert seconds.
     // The reported 9 PM Pacific start is anchored to the previous evening.
     referenceConcertStart: '2026-12-21T21:00:00',

@@ -35,7 +35,8 @@ test('daily reset follows 23-hour and 25-hour Pacific days', () => {
 
 test('concert repeats from the fixed reference, including before it', () => {
   const reference = clock.localTimestamp(schedule.concert.referenceConcertStart, zone);
-  const state = (offset) => clock.concertState(reference + offset, reference, schedule.concert);
+  const open = { ...schedule.concert, enabled: true };
+  const state = (offset) => clock.concertState(reference + offset, reference, open);
   assert.deepEqual(state(-1), { live: false, remaining: 1 });
   assert.deepEqual(state(0), { live: true, remaining: 0 });
   assert.deepEqual(state(139999), { live: true, remaining: 0 });
@@ -43,6 +44,15 @@ test('concert repeats from the fixed reference, including before it', () => {
   assert.deepEqual(state(3599999), { live: false, remaining: 1 });
   assert.deepEqual(state(3600000), { live: true, remaining: 0 });
   assert.deepEqual(state(24 * 3600000 + 140000), { live: false, remaining: 3460000 });
+});
+
+test('closed concert stays at zero and can resume its original cycle', () => {
+  const reference = clock.localTimestamp(schedule.concert.referenceConcertStart, zone);
+  const closed = { ...schedule.concert, enabled: false };
+  const open = { ...closed, enabled: true };
+  assert.deepEqual(clock.concertState(reference, reference, closed), { live: false, remaining: 0 });
+  assert.deepEqual(clock.concertState(reference + 140000, reference, closed), { live: false, remaining: 0 });
+  assert.deepEqual(clock.concertState(reference + 140000, reference, open), { live: false, remaining: 3460000 });
 });
 
 test('countdown formatting clamps at zero and rounds remaining fractions up', () => {
