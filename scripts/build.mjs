@@ -11,6 +11,7 @@ const files = [
   'countdown-config.js',
   'countdown-core.js',
   'background-giftsplosion.png',
+  'giftbox.png',
   'roblox-character.png',
   'roblox.png',
   'youtube.png'
