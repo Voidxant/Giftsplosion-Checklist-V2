@@ -1,4 +1,236 @@
 const tabs = [...document.querySelectorAll('.nav-tab')];
+const checklistPanel = document.getElementById('checklist-panel');
+const checklistForm = document.querySelector('.checklist');
+const checklistBox = document.getElementById('checklist-box');
+const taskChecks = [...checklistForm.querySelectorAll('.task-check')];
+const completionOverlay = document.getElementById('checklist-complete-overlay');
+const completionResetButton = document.getElementById('completion-reset');
+const privateInventoryOverlay = document.getElementById('private-inventory-overlay');
+const badgeCheckerToggle = document.getElementById('badge-checker-toggle');
+const badgeLookupForm = document.getElementById('badge-lookup-form');
+const badgeUsernameInput = document.getElementById('badge-username');
+const badgeCheckerStatus = document.getElementById('badge-checker-status');
+const checkBadgesButton = document.getElementById('check-badges-button');
+const manualStorageKey = 'giftsplosion-checklist-manual-v1';
+const checkerStorageKey = 'giftsplosion-badge-checker-v1';
+const badgeRefreshInterval = 5 * 60 * 1000;
+
+function readSavedValue(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveValue(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    setCheckerMessage('This browser is blocking local storage, so checklist settings cannot be saved.', 'error');
+  }
+}
+
+function emptyTaskResults() {
+  return Object.fromEntries(taskChecks.map((checkbox) => [checkbox.id, null]));
+}
+
+const savedManualState = readSavedValue(manualStorageKey, {});
+const manualTaskState = Object.fromEntries(taskChecks.map((checkbox) => [
+  checkbox.id,
+  savedManualState && savedManualState[checkbox.id] === true
+]));
+let savedCheckerState = readSavedValue(checkerStorageKey, {});
+if (!savedCheckerState || typeof savedCheckerState !== 'object' || Array.isArray(savedCheckerState)) {
+  savedCheckerState = {};
+}
+let badgeResults = emptyTaskResults();
+if (savedCheckerState.results && typeof savedCheckerState.results === 'object') {
+  for (const checkbox of taskChecks) {
+    const result = savedCheckerState.results[checkbox.id];
+    if (result === true || result === false) badgeResults[checkbox.id] = result;
+  }
+}
+let checkerActive = savedCheckerState.enabled === true;
+let checkerUsername = typeof savedCheckerState.username === 'string' ? savedCheckerState.username : '';
+let resultsUsername = typeof savedCheckerState.resultsUsername === 'string' ? savedCheckerState.resultsUsername : '';
+let privateInventory = false;
+let badgeRequestInProgress = false;
+let badgeRequestGeneration = 0;
+let lastBadgeRequestAt = 0;
+
+for (const checkbox of taskChecks) checkbox.checked = manualTaskState[checkbox.id];
+badgeCheckerToggle.checked = checkerActive;
+badgeUsernameInput.value = checkerUsername;
+
+function saveManualChecklist() {
+  for (const checkbox of taskChecks) manualTaskState[checkbox.id] = checkbox.checked;
+  saveValue(manualStorageKey, manualTaskState);
+}
+
+function saveCheckerSettings() {
+  saveValue(checkerStorageKey, {
+    enabled: checkerActive,
+    username: checkerUsername,
+    results: checkerActive ? badgeResults : {},
+    resultsUsername: checkerActive ? resultsUsername : ''
+  });
+}
+
+function setCheckerMessage(message, state = '') {
+  badgeCheckerStatus.textContent = message;
+  if (state) badgeCheckerStatus.dataset.state = state;
+  else delete badgeCheckerStatus.dataset.state;
+}
+
+function renderBadgeIndicators() {
+  for (const checkbox of taskChecks) {
+    const taskLabel = checkbox.closest('.task-label');
+    let indicator = taskLabel.querySelector('.badge-check-result');
+    if (!indicator) {
+      indicator = document.createElement('span');
+      indicator.className = 'badge-check-result';
+      indicator.setAttribute('aria-hidden', 'true');
+      taskLabel.append(indicator);
+    }
+
+    const result = badgeResults[checkbox.id];
+    indicator.classList.toggle('is-owned', result === true);
+    indicator.classList.toggle('is-missing', result === false);
+    indicator.classList.toggle('is-unknown', result !== true && result !== false);
+    indicator.textContent = result === true ? '✓' : result === false ? '×' : '…';
+    indicator.title = result === true ? 'Badge confirmed' : result === false ? 'Badge not owned' : 'Badge status not confirmed';
+  }
+}
+
+function updateChecklistCompletion() {
+  const complete = taskChecks.length > 0 && taskChecks.every((checkbox) => checkbox.checked);
+  checklistBox.classList.toggle('is-complete', complete);
+  completionOverlay.hidden = !complete;
+}
+
+function setPrivateInventory(isPrivate) {
+  privateInventory = isPrivate;
+  checklistBox.classList.toggle('is-private', isPrivate);
+  privateInventoryOverlay.hidden = !isPrivate;
+  for (const checkbox of taskChecks) checkbox.disabled = checkerActive || isPrivate;
+}
+
+function applyCheckerMode() {
+  badgeLookupForm.hidden = !checkerActive;
+  checklistBox.classList.toggle('badge-checker-active', checkerActive);
+  checkBadgesButton.disabled = !checkerActive;
+  completionResetButton.textContent = checkerActive ? 'Reset manual progress' : 'Reset?';
+  setPrivateInventory(privateInventory);
+
+  if (checkerActive) {
+    for (const checkbox of taskChecks) checkbox.checked = badgeResults[checkbox.id] === true;
+    renderBadgeIndicators();
+    if (checkerUsername && resultsUsername) {
+      setCheckerMessage('Last confirmed results are for @' + resultsUsername + '.', 'success');
+    } else {
+      setCheckerMessage('Enter a Roblox username to check the partner game badges.');
+    }
+  } else {
+    for (const checkbox of taskChecks) checkbox.checked = manualTaskState[checkbox.id];
+    privateInventory = false;
+    checklistBox.classList.remove('is-private');
+    privateInventoryOverlay.hidden = true;
+    badgeResults = emptyTaskResults();
+    resultsUsername = '';
+    badgeUsernameInput.value = '';
+    checkerUsername = '';
+    setCheckerMessage('');
+  }
+  updateChecklistCompletion();
+}
+
+function setBadgeResults(results, username) {
+  for (const checkbox of taskChecks) {
+    const result = results[checkbox.id];
+    if (result !== true && result !== false) throw new Error('The badge service returned incomplete results.');
+  }
+  badgeResults = Object.fromEntries(taskChecks.map((checkbox) => [checkbox.id, results[checkbox.id]]));
+  resultsUsername = username;
+  for (const checkbox of taskChecks) checkbox.checked = badgeResults[checkbox.id] === true;
+  renderBadgeIndicators();
+  updateChecklistCompletion();
+}
+
+async function runBadgeCheck(username = checkerUsername) {
+  const cleanUsername = username.trim();
+  if (!checkerActive || badgeRequestInProgress || checklistPanel.hidden || document.hidden) return;
+  if (!cleanUsername) {
+    setCheckerMessage('Enter a Roblox username before checking badges.', 'error');
+    badgeUsernameInput.focus();
+    return;
+  }
+
+  checkerUsername = cleanUsername;
+  badgeUsernameInput.value = cleanUsername;
+  saveCheckerSettings();
+  badgeRequestInProgress = true;
+  const requestGeneration = ++badgeRequestGeneration;
+  lastBadgeRequestAt = Date.now();
+  checkBadgesButton.disabled = true;
+  setCheckerMessage('Checking badges for @' + cleanUsername + '…');
+
+  try {
+    const response = await fetch('/.netlify/functions/roblox-badges', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: cleanUsername })
+    });
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error('The badge service returned an unreadable response.');
+    }
+    if (requestGeneration !== badgeRequestGeneration || !checkerActive) return;
+
+    if (data.code === 'private-inventory') {
+      setPrivateInventory(true);
+      setCheckerMessage('Badge results are paused because this account’s inventory is private.', 'error');
+      return;
+    }
+    if (!response.ok) {
+      const messages = {
+        'checker-not-configured': 'The badge checker is not configured on this Netlify site yet.',
+        'username-not-found': 'Roblox could not find that username. Check the spelling and try again.',
+        'rate-limited': 'Roblox is rate limiting badge checks. The last confirmed results are unchanged; try again later.',
+        'inventory-permission': 'Roblox did not allow this badge lookup. Check the Open Cloud inventory permission and API key.'
+      };
+      throw new Error(messages[data.code] || 'Roblox badge lookup failed. The last confirmed results are unchanged.');
+    }
+
+    if (!data.results || typeof data.results !== 'object') throw new Error('Roblox returned an invalid badge response. The last confirmed results are unchanged.');
+    setPrivateInventory(false);
+    setBadgeResults(data.results, data.username || cleanUsername);
+    setCheckerMessage('Checked all 29 game badges for @' + (data.username || cleanUsername) + '.', 'success');
+    saveCheckerSettings();
+  } catch (error) {
+    if (requestGeneration !== badgeRequestGeneration || !checkerActive) return;
+    const detail = error.message || 'Badge lookup failed.';
+    let message = detail.includes('unchanged') ? detail : detail + ' The last confirmed results are unchanged.';
+    if (resultsUsername && resultsUsername.toLowerCase() !== cleanUsername.toLowerCase()) {
+      message += ' Those results are for @' + resultsUsername + '.';
+    }
+    setCheckerMessage(message, 'error');
+  } finally {
+    if (requestGeneration === badgeRequestGeneration) {
+      badgeRequestInProgress = false;
+      checkBadgesButton.disabled = !checkerActive;
+    }
+  }
+}
+
+function maybeRefreshBadges() {
+  if (checkerActive && checkerUsername && !checklistPanel.hidden && !document.hidden && Date.now() - lastBadgeRequestAt >= badgeRefreshInterval) {
+    runBadgeCheck(checkerUsername);
+  }
+}
 
 function selectTab(selectedTab, focus = false) {
   for (const tab of tabs) {
@@ -8,6 +240,7 @@ function selectTab(selectedTab, focus = false) {
     document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
   }
   if (focus) selectedTab.focus();
+  if (selectedTab.id === 'checklist-tab') maybeRefreshBadges();
 }
 
 tabs.forEach((tab, index) => {
@@ -24,21 +257,42 @@ tabs.forEach((tab, index) => {
   });
 });
 
-const checklistForm = document.querySelector('.checklist');
-const checklistPanel = document.getElementById('checklist-panel');
-const completionOverlay = document.getElementById('checklist-complete-overlay');
-
-function updateChecklistCompletion() {
-  const checks = [...checklistForm.querySelectorAll('.task-check')];
-  const complete = checks.length > 0 && checks.every((checkbox) => checkbox.checked);
-  checklistPanel.classList.toggle('is-complete', complete);
-  completionOverlay.hidden = !complete;
-}
-
-checklistForm.addEventListener('change', updateChecklistCompletion);
-checklistForm.addEventListener('reset', () => queueMicrotask(updateChecklistCompletion));
-document.getElementById('completion-reset').addEventListener('click', () => checklistForm.reset());
-updateChecklistCompletion();
+checklistForm.addEventListener('change', (event) => {
+  if (!checkerActive && event.target.matches('.task-check')) saveManualChecklist();
+  updateChecklistCompletion();
+});
+checklistForm.addEventListener('reset', () => queueMicrotask(() => {
+  if (!checkerActive) saveManualChecklist();
+  updateChecklistCompletion();
+}));
+completionResetButton.addEventListener('click', () => {
+  if (checkerActive) {
+    for (const checkbox of taskChecks) manualTaskState[checkbox.id] = false;
+    saveValue(manualStorageKey, manualTaskState);
+    setCheckerMessage('Manual checklist progress was reset. Confirmed badge results remain active.', 'success');
+  } else {
+    checklistForm.reset();
+  }
+});
+badgeCheckerToggle.addEventListener('change', () => {
+  checkerActive = badgeCheckerToggle.checked;
+  privateInventory = false;
+  if (!checkerActive) {
+    badgeRequestGeneration++;
+    badgeRequestInProgress = false;
+  }
+  applyCheckerMode();
+  saveCheckerSettings();
+  if (checkerActive) maybeRefreshBadges();
+});
+badgeLookupForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  runBadgeCheck(badgeUsernameInput.value);
+});
+checkBadgesButton.addEventListener('click', () => runBadgeCheck(badgeUsernameInput.value));
+window.setInterval(maybeRefreshBadges, 30000);
+document.addEventListener('visibilitychange', maybeRefreshBadges);
+applyCheckerMode();
 
 const schedule = globalThis.GiftsplosionSchedule;
 const countdown = globalThis.GiftsplosionCountdown;

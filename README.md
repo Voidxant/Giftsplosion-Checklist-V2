@@ -22,6 +22,14 @@ Connect the repository to Netlify. The included `netlify.toml` builds the site w
 
 For a local build, run `node scripts/build.mjs`. Publishing only the generated static files without the function uses the device clock fallback.
 
+### Roblox badge checker
+
+The checker uses Roblox's username lookup and Open Cloud Inventory APIs. In Netlify, add the environment variable `ROBLOX_OPEN_CLOUD_API_KEY` with a Roblox Open Cloud API key that has read access for the `user.inventory-item:read` permission. Keep the key in Netlify's environment settings; do not add it to this repository. The function also checks Roblox's inventory visibility endpoint and stops without changing results when the target inventory is private.
+
+The task-to-badge mapping is server-side in `netlify/functions/roblox-badges.mjs`, so visitors cannot edit or submit mappings. The current partner quest badge IDs were matched to the 29-game table at [Giftsplosion Wiki: Partner experiences](https://giftsplosiongame.wiki/partner-games/).
+
+Manual selections and checker preferences are saved in this browser's local storage. This project has no Google sign-in, so the saved checklist is scoped to the current browser and device.
+
 ## Tests
 
 Run `node --test tests/countdowns.test.cjs` to check countdown boundaries, Pacific daylight-saving transitions, gift progression, and concert cycles.

@@ -32,15 +32,33 @@
         <h1>Checklist</h1>
         <p>Claim your UGC rewards on the Giftsplosion Game</p>
       </div>
-      <div class="progress-summary">
-        <span class="progress-count"></span>
-        <div class="progress-track" aria-hidden="true"><span class="progress-fill"></span></div>
-        <img class="finish-character" src="roblox-character.png" alt="" aria-hidden="true">
-      </div>
     </header>
+
+    <section class="auto-badge-box" aria-labelledby="badge-checker-title">
+      <label class="auto-badge-toggle" for="badge-checker-toggle">
+        <input type="checkbox" id="badge-checker-toggle">
+        <span id="badge-checker-title">Auto Username badge checker</span>
+      </label>
+      <form class="badge-lookup-form" id="badge-lookup-form" hidden>
+        <label class="sr-only" for="badge-username">Roblox username</label>
+        <input id="badge-username" name="username" type="text" maxlength="20" autocomplete="off" placeholder="Enter your Roblox Username">
+        <button type="submit" id="badge-submit">Check username</button>
+      </form>
+      <p class="badge-checker-status" id="badge-checker-status" role="status" aria-live="polite"></p>
+    </section>
 
     <form class="checklist" autocomplete="on">
       <input type="radio" name="game-info" id="info-none" hidden>
+      <section class="checklist-box" id="checklist-box" aria-label="Box 2">
+        <div class="checklist-toolbar">
+          <div class="progress-summary">
+            <span class="progress-count"></span>
+            <div class="progress-track" aria-hidden="true"><span class="progress-fill"></span></div>
+            <img class="finish-character" src="roblox-character.png" alt="" aria-hidden="true">
+          </div>
+          <button type="button" class="check-badges-button" id="check-badges-button" disabled>Check badges</button>
+        </div>
+        <div class="checklist-content">
       <section class="category unfinished-category" aria-labelledby="unfinished-heading">
         <h2 class="category-heading" id="unfinished-heading">Unfinished</h2>
         <div class="empty-state unfinished-empty">
@@ -739,13 +757,21 @@
           <label class="finished-task finished-29" for="game-29"><span class="finished-check" aria-hidden="true"></span><span>untitled boxing game</span></label>
         </div>
       </section>
-    </form>
     <div class="checklist-complete-overlay" id="checklist-complete-overlay" hidden>
       <div class="completion-message" role="status">
         <p>All game tasks are done.</p>
         <button type="button" id="completion-reset">Reset?</button>
       </div>
     </div>
+    <div class="private-inventory-overlay" id="private-inventory-overlay" hidden>
+      <div class="private-inventory-message" role="status">
+        <p>Your inventory is private</p>
+        <small>Auto badge checker requires public inventory</small>
+      </div>
+    </div>
+        </div>
+      </section>
+    </form>
     </div>
     <section class="countdowns-panel" id="countdowns-panel" role="tabpanel" aria-labelledby="countdowns-tab" tabindex="0">
       <header class="title-box countdown-heading">
