@@ -571,6 +571,50 @@ h1 {
   z-index: 1;
 }
 
+.hub-link {
+  position: absolute;
+  top: 50%;
+  left: clamp(10px, 2vw, 28px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: clamp(76px, 8vw, 100px);
+  transform: translateY(-50%);
+  text-decoration: none;
+}
+
+.hub-link img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 13px;
+  box-shadow: 0 3px 9px rgba(0, 32, 100, 0.32);
+  transition: transform 160ms ease;
+}
+
+.hub-link span {
+  width: max-content;
+  max-width: 100%;
+  color: #fff;
+  font-family: "Boblox Classic", "Source Sans Pro", Arial, sans-serif;
+  font-size: clamp(0.62rem, 0.9vw, 0.78rem);
+  line-height: 1.05;
+  text-align: center;
+  text-shadow: 0 1px 3px #063679, 0 0 4px #063679;
+}
+
+.hub-link:hover img {
+  transform: scale(1.06);
+}
+
+.hub-link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
 .nav-heading {
   padding: 12px 14px 0;
   text-align: center;
@@ -882,6 +926,27 @@ h1 {
 
   .nav-tabs {
     width: calc(100% - 28px);
+  }
+
+  .hub-link {
+    left: 7px;
+    width: 62px;
+  }
+
+  .hub-link span {
+    font-size: 0.62rem;
+  }
+
+  .hub-link img {
+    border-radius: 10px;
+  }
+
+  .nav-heading {
+    padding-left: 64px;
+  }
+
+  .nav-heading h1 {
+    font-size: clamp(1.15rem, 5.2vw, 1.55rem);
   }
 
   .nav-tab {
