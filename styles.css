@@ -538,9 +538,37 @@ h1 {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: #007e92;
-  border-bottom: 2px solid #26212b;
+  background: linear-gradient(180deg, #1064f5, #1475fa);
+  border-bottom: 2px solid #0754bd;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.site-nav::before,
+.site-nav::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+.site-nav::before {
+  left: 0;
+  width: clamp(105px, 16vw, 250px);
+  background-image: url("nav-cloud-left.png");
+}
+
+.site-nav::after {
+  right: 0;
+  width: clamp(85px, 12vw, 190px);
+  background-image: url("nav-cloud-right.png");
+}
+
+.site-nav > * {
+  position: relative;
+  z-index: 1;
 }
 
 .nav-heading {
@@ -555,6 +583,7 @@ h1 {
   font-weight: 400;
   letter-spacing: normal;
   line-height: 1.15;
+  text-shadow: 0 1px 3px rgba(0, 42, 122, 0.55);
 }
 
 .nav-heading h1 span {
@@ -575,10 +604,10 @@ h1 {
 }
 
 .nav-tab {
-  border: 1px solid #cf9ca4;
+  border: 1px solid #b9d9ff;
   border-radius: 9px;
-  background: #fffdf8;
-  color: #713344;
+  background: #f3f9ff;
+  color: #154e91;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -589,20 +618,24 @@ h1 {
 }
 
 .nav-tab[aria-selected="true"] {
-  border-color: #713344;
-  background: #a13d50;
+  border-color: #04429d;
+  background: #0750be;
   color: #fff;
 }
 
 .nav-tab:hover {
-  border-color: #a13d50;
+  border-color: #0750be;
 }
 
 .nav-tab[aria-selected="true"]:hover {
-  background: #873247;
+  background: #064aa9;
 }
 
-.nav-tab:focus-visible,
+.nav-tab:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 [role="tabpanel"]:focus-visible {
   outline: 2px solid #a13d50;
   outline-offset: 3px;
@@ -841,6 +874,12 @@ h1 {
 }
 
 @media (max-width: 540px) {
+  .site-nav::before,
+  .site-nav::after {
+    width: 20vw;
+    opacity: 0.7;
+  }
+
   .nav-tabs {
     width: calc(100% - 28px);
   }
