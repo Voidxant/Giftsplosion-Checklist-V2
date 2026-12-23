@@ -24,9 +24,26 @@ tabs.forEach((tab, index) => {
   });
 });
 
+const checklistForm = document.querySelector('.checklist');
+const checklistPanel = document.getElementById('checklist-panel');
+const completionOverlay = document.getElementById('checklist-complete-overlay');
+
+function updateChecklistCompletion() {
+  const checks = [...checklistForm.querySelectorAll('.task-check')];
+  const complete = checks.length > 0 && checks.every((checkbox) => checkbox.checked);
+  checklistPanel.classList.toggle('is-complete', complete);
+  completionOverlay.hidden = !complete;
+}
+
+checklistForm.addEventListener('change', updateChecklistCompletion);
+checklistForm.addEventListener('reset', () => queueMicrotask(updateChecklistCompletion));
+document.getElementById('completion-reset').addEventListener('click', () => checklistForm.reset());
+updateChecklistCompletion();
+
 const schedule = globalThis.GiftsplosionSchedule;
 const countdown = globalThis.GiftsplosionCountdown;
 const rows = [...document.querySelectorAll('[data-unwrapping]')];
+const liveIndicator = document.getElementById('live-indicator');
 const giftCountdown = document.getElementById('gift-countdown');
 const currentGift = document.getElementById('current-gift');
 const concertCountdown = document.getElementById('concert-countdown');
@@ -120,11 +137,16 @@ function renderCountdowns() {
   rows.forEach((row, index) => {
     const target = targets[index];
     const live = target === null || (target !== undefined && now >= target);
-    row.querySelector('[data-countdown]').textContent = countdown.formatCountdown(
+    const countdownElement = row.querySelector('[data-countdown]');
+    countdownElement.textContent = countdown.formatCountdown(
       live || target === undefined ? 0 : target - now, 'days'
     );
+    row.querySelector('.unwrapping-countdown').classList.toggle('is-expired', live);
     setStatus(row.querySelector('[data-status]'), live);
   });
+  liveIndicator.classList.toggle('is-live-active', targets.some((target) =>
+    target !== null && target !== undefined && now < target
+  ));
 
   const gift = calculateSchedule('Giftbox', () => countdown.giftState(now, schedule.giftbox, schedule.timeZone));
   giftCountdown.textContent = countdown.formatCountdown(gift ? gift.remaining : 0, 'hours');

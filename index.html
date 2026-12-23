@@ -13,8 +13,9 @@
 <body>
   <nav class="site-nav" aria-label="Page sections">
     <a class="hub-link" href="https://www.roblox.com/games/132335197074703/Giftsplosion" target="_blank" rel="noopener noreferrer" aria-label="Enter the Giftsplosion Hub on Roblox (opens in a new tab)">
-      <span>Enter the Hub Here!</span>
+      <span>Enter Giftsplosion</span>
       <img src="hub-icon.png" alt="">
+      <span>Game Here</span>
     </a>
     <header class="nav-heading">
       <h1>Giftsplosion 2026 Helper <span>by Voidxant</span></h1>
@@ -25,8 +26,8 @@
     </div>
   </nav>
   <main class="page">
-    <div id="checklist-panel" role="tabpanel" aria-labelledby="checklist-tab" tabindex="0" hidden>
-    <header class="title-box">
+    <div class="checklist-panel" id="checklist-panel" role="tabpanel" aria-labelledby="checklist-tab" tabindex="0" hidden>
+    <header class="title-box checklist-heading">
       <h1>Checklist</h1>
       <div class="progress-summary">
         <span class="progress-count"></span>
@@ -40,8 +41,7 @@
       <section class="category unfinished-category" aria-labelledby="unfinished-heading">
         <h2 class="category-heading" id="unfinished-heading">Unfinished</h2>
         <div class="empty-state unfinished-empty">
-          <p class="done-message">Your done!</p>
-          <div class="reset-row"><button type="reset">Reset?</button></div>
+          <p class="done-message">All Finished!</p>
         </div>
         <div class="unfinished-games">
           <article class="game">
@@ -737,10 +737,16 @@
         </div>
       </section>
     </form>
+    <div class="checklist-complete-overlay" id="checklist-complete-overlay" hidden>
+      <div class="completion-message" role="status">
+        <p>All game tasks are done.</p>
+        <button type="button" id="completion-reset">Reset?</button>
+      </div>
+    </div>
     </div>
     <section class="countdowns-panel" id="countdowns-panel" role="tabpanel" aria-labelledby="countdowns-tab" tabindex="0">
       <header class="title-box countdown-heading">
-        <h1>Live Countdowns</h1>
+        <h1><span class="live-indicator is-live-active" id="live-indicator"><span class="live-dot" aria-hidden="true"></span>Live</span> Countdowns</h1>
       </header>
       <noscript><p class="countdown-note">Live countdowns require JavaScript.</p></noscript>
       <div class="countdown-grid">
@@ -748,7 +754,10 @@
           <h2>Unwrapping Times</h2>
           <div class="unwrapping-row" data-unwrapping="0">
             <h3>Day 1</h3>
-            <p class="countdown-value" data-countdown role="timer" aria-live="off">00d 00h 00m 00s</p>
+            <div class="unwrapping-timer">
+              <div class="unwrapping-countdown"><p class="countdown-value" data-countdown role="timer" aria-live="off">00d 00h 00m 00s</p></div>
+              <small class="schedule-note">Mon, Dec 21, 2026 at 9:00 PM (PST)</small>
+            </div>
             <div class="countdown-status">
               <span class="countdown-label">Status</span>
               <span class="status-pill is-live" data-status role="status">Happening Right Now</span>
@@ -756,7 +765,10 @@
           </div>
           <div class="unwrapping-row" data-unwrapping="1">
             <h3>Day 2</h3>
-            <p class="countdown-value" data-countdown role="timer" aria-live="off">00d 00h 00m 00s</p>
+            <div class="unwrapping-timer">
+              <div class="unwrapping-countdown"><p class="countdown-value" data-countdown role="timer" aria-live="off">00d 00h 00m 00s</p></div>
+              <small class="schedule-note">Sat, Dec 26, 2026 at 5:00 PM (PST)</small>
+            </div>
             <div class="countdown-status">
               <span class="countdown-label">Status</span>
               <span class="status-pill is-unavailable" data-status role="status">Unavailable</span>
@@ -764,7 +776,10 @@
           </div>
           <div class="unwrapping-row" data-unwrapping="2">
             <h3>Day 3</h3>
-            <p class="countdown-value" data-countdown role="timer" aria-live="off">00d 00h 00m 00s</p>
+            <div class="unwrapping-timer">
+              <div class="unwrapping-countdown"><p class="countdown-value" data-countdown role="timer" aria-live="off">00d 00h 00m 00s</p></div>
+              <small class="schedule-note">Thu, Dec 31, 2026 at 9:00 AM (PST)</small>
+            </div>
             <div class="countdown-status">
               <span class="countdown-label">Status</span>
               <span class="status-pill is-unavailable" data-status role="status">Unavailable</span>
@@ -775,6 +790,7 @@
           <h2>New Giftbox Wrapping Reset</h2>
           <p class="countdown-label">Daily reset</p>
           <p class="countdown-value" id="gift-countdown" role="timer" aria-live="off">00h 00m 00s</p>
+          <small class="schedule-note gift-reset-note">Every 12:00 AM (PST)</small>
           <div class="gift-summary">
             <span class="countdown-label">Current<br>Gift</span>
             <div class="gift-box-count">

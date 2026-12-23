@@ -144,10 +144,21 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 0;
   color: #534a50;
   font-size: 0.9rem;
   font-weight: 600;
+}
+
+.checklist-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 32px);
+}
+
+.checklist-heading h1 {
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
 }
 
 .progress-count::before {
@@ -504,6 +515,55 @@ h1 {
   display: block;
 }
 
+.checklist-complete-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(25, 29, 37, 0.62);
+}
+
+.checklist-complete-overlay[hidden] {
+  display: none;
+}
+
+.completion-message {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  width: min(440px, 100%);
+  padding: clamp(22px, 5vw, 38px);
+  border: 2px solid #26212b;
+  border-radius: 16px;
+  background: #fffaf0;
+  box-shadow: 0 5px 0 rgba(20, 18, 26, 0.48), 0 12px 28px rgba(0, 0, 0, 0.25);
+  color: #161616;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  text-align: center;
+}
+
+.completion-message button {
+  padding: 8px 18px;
+  border: 1px solid #713344;
+  border-radius: 8px;
+  background: #a13d50;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.completion-message button:hover {
+  background: #873247;
+}
+
+.completion-message button:focus-visible {
+  outline: 2px solid #a13d50;
+  outline-offset: 3px;
+}
+
 .done-message {
   color: #161616;
   font-size: 1.2rem;
@@ -579,14 +639,14 @@ h1 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  width: clamp(76px, 8vw, 100px);
+  gap: 4px;
+  width: max-content;
   transform: translateY(-50%);
   text-decoration: none;
 }
 
 .hub-link img {
-  width: 100%;
+  width: clamp(68px, 6.5vw, 82px);
   aspect-ratio: 1;
   object-fit: cover;
   border: 2px solid rgba(255, 255, 255, 0.9);
@@ -597,11 +657,12 @@ h1 {
 
 .hub-link span {
   width: max-content;
-  max-width: 100%;
+  max-width: none;
   color: #fff;
   font-family: "Boblox Classic", "Source Sans Pro", Arial, sans-serif;
   font-size: clamp(0.62rem, 0.9vw, 0.78rem);
   line-height: 1.05;
+  white-space: normal;
   text-align: center;
   text-shadow: 0 1px 3px #063679, 0 0 4px #063679;
 }
@@ -741,6 +802,48 @@ h1 {
   line-height: 1.2;
 }
 
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  vertical-align: 0.08em;
+}
+
+.live-indicator.is-live-active {
+  gap: 0.38em;
+  padding: 0.1em 0.42em 0.16em;
+  border-radius: 999px;
+  background: #c62d39;
+  color: #fff;
+  font-size: 0.68em;
+  line-height: 1.15;
+  vertical-align: 0.12em;
+}
+
+.live-dot {
+  display: none;
+}
+
+.is-live-active .live-dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  background: #fff;
+  animation: live-dot-blink 1.1s ease-in-out infinite;
+}
+
+@keyframes live-dot-blink {
+  50% { opacity: 0.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-live-active .live-dot {
+    animation: none;
+  }
+}
+
 .unwrapping-card {
   grid-column: 1 / -1;
 }
@@ -748,6 +851,7 @@ h1 {
 .unwrapping-row {
   display: grid;
   grid-template-columns: minmax(80px, 0.55fr) minmax(0, 1.6fr) minmax(210px, 1fr);
+  grid-template-areas: "day time status";
   align-items: center;
   gap: 12px;
   padding: 14px 0;
@@ -759,6 +863,7 @@ h1 {
 }
 
 .unwrapping-row h3 {
+  grid-area: day;
   font-size: 1.2rem;
   white-space: nowrap;
 }
@@ -770,6 +875,37 @@ h1 {
   font-variant-numeric: tabular-nums;
   line-height: 1.3;
   white-space: nowrap;
+}
+
+.unwrapping-timer {
+  grid-area: time;
+  min-width: 0;
+}
+
+.unwrapping-countdown {
+  display: inline-block;
+  padding: 3px 10px 5px;
+  border-radius: 10px;
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 1px #e0cec7;
+  transition: opacity 180ms ease, background-color 180ms ease;
+}
+
+.unwrapping-countdown.is-expired {
+  background: #e4dedb;
+  opacity: 0.58;
+}
+
+.schedule-note {
+  display: block;
+  margin-top: 3px;
+  color: #857b7c;
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.gift-reset-note {
+  margin-top: 2px;
 }
 
 .countdown-label {
@@ -841,25 +977,26 @@ h1 {
 .gift-box-count {
   position: relative;
   flex: 0 0 auto;
-  width: clamp(96px, 11vw, 112px);
+  width: clamp(100px, 11vw, 112px);
   max-width: 100%;
-  aspect-ratio: 0.9;
+  aspect-ratio: 1;
 }
 
 .gift-box-count img {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: contain;
 }
 
 .gift-box-count strong {
   position: absolute;
-  top: 73%;
+  top: 72%;
   left: 50%;
   transform: translate(-50%, -50%);
   color: #713344;
   font-family: "Fredoka One", "Source Sans Pro", Arial, sans-serif;
-  font-size: clamp(2.2rem, 4.4vw, 3.75rem);
+  font-size: clamp(2.6rem, 4.4vw, 3.75rem);
   font-weight: 400;
   line-height: 1;
 }
@@ -895,16 +1032,12 @@ h1 {
 
   .unwrapping-row {
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "day status" "time time";
+    grid-template-areas: "day status" "time status";
     gap: 8px 12px;
   }
 
   .unwrapping-row h3 {
     grid-area: day;
-  }
-
-  .unwrapping-row .countdown-value {
-    grid-area: time;
   }
 
   .unwrapping-row .countdown-status {
@@ -930,11 +1063,37 @@ h1 {
 
   .hub-link {
     left: 7px;
-    width: 62px;
+    width: max-content;
   }
 
   .hub-link span {
-    font-size: 0.62rem;
+    font-size: 0.58rem;
+  }
+
+  .hub-link img {
+    width: 52px;
+  }
+
+  .checklist-heading {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .checklist-heading h1 {
+    font-size: clamp(1.8rem, 9vw, 2.4rem);
+  }
+
+  .progress-summary {
+    gap: 8px;
+    font-size: 0.78rem;
+  }
+
+  .progress-track {
+    width: min(150px, 32vw);
+  }
+
+  .finish-character {
+    height: 32px;
   }
 
   .hub-link img {
