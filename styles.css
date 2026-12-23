@@ -140,6 +140,7 @@ h1 {
 }
 
 .progress-summary {
+  grid-area: progress;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -151,14 +152,29 @@ h1 {
 }
 
 .checklist-heading {
-  display: flex;
+  display: grid;
+  grid-template-columns: max-content max-content;
+  grid-template-areas: "title progress" "subtitle subtitle";
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 3vw, 32px);
+  column-gap: clamp(12px, 3vw, 32px);
+  row-gap: 4px;
+}
+
+.checklist-title {
+  display: contents;
 }
 
 .checklist-heading h1 {
+  grid-area: title;
   font-size: clamp(1.8rem, 4vw, 3.5rem);
+}
+
+.checklist-title p {
+  grid-area: subtitle;
+  color: #857b7c;
+  font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+  line-height: 1.3;
 }
 
 .progress-count::before {
@@ -1075,15 +1091,18 @@ h1 {
   }
 
   .checklist-heading {
-    flex-wrap: wrap;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "progress" "subtitle";
     row-gap: 10px;
   }
 
   .checklist-heading h1 {
+    justify-self: center;
     font-size: clamp(1.8rem, 9vw, 2.4rem);
   }
 
   .progress-summary {
+    justify-self: center;
     gap: 8px;
     font-size: 0.78rem;
   }
