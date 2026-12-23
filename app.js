@@ -5,13 +5,16 @@ const checklistBox = document.getElementById('checklist-box');
 const taskChecks = [...checklistForm.querySelectorAll('.task-check')];
 const completionOverlay = document.getElementById('checklist-complete-overlay');
 const completionResetButton = document.getElementById('completion-reset');
+const completionUndoButton = document.getElementById('completion-undo');
 const privateInventoryOverlay = document.getElementById('private-inventory-overlay');
 const badgeCheckerToggle = document.getElementById('badge-checker-toggle');
 const badgeLookupForm = document.getElementById('badge-lookup-form');
 const badgeUsernameInput = document.getElementById('badge-username');
 const badgeCheckerStatus = document.getElementById('badge-checker-status');
 const checkBadgesButton = document.getElementById('check-badges-button');
+const checkBadgesControl = document.getElementById('check-badges-control');
 const manualStorageKey = 'giftsplosion-checklist-manual-v1';
+const manualHistoryStorageKey = 'giftsplosion-checklist-history-v1';
 const checkerStorageKey = 'giftsplosion-badge-checker-v1';
 const badgeRefreshInterval = 5 * 60 * 1000;
 
@@ -41,6 +44,13 @@ const manualTaskState = Object.fromEntries(taskChecks.map((checkbox) => [
   checkbox.id,
   savedManualState && savedManualState[checkbox.id] === true
 ]));
+const savedManualHistory = readSavedValue(manualHistoryStorageKey, []);
+let manualCompletionOrder = Array.isArray(savedManualHistory)
+  ? savedManualHistory.filter((id, index, ids) => taskChecks.some((checkbox) => checkbox.id === id) && manualTaskState[id] && ids.indexOf(id) === index)
+  : [];
+for (const checkbox of taskChecks) {
+  if (manualTaskState[checkbox.id] && !manualCompletionOrder.includes(checkbox.id)) manualCompletionOrder.push(checkbox.id);
+}
 let savedCheckerState = readSavedValue(checkerStorageKey, {});
 if (!savedCheckerState || typeof savedCheckerState !== 'object' || Array.isArray(savedCheckerState)) {
   savedCheckerState = {};
@@ -64,9 +74,15 @@ for (const checkbox of taskChecks) checkbox.checked = manualTaskState[checkbox.i
 badgeCheckerToggle.checked = checkerActive;
 badgeUsernameInput.value = checkerUsername;
 
-function saveManualChecklist() {
+function saveManualChecklist(changedCheckbox = null) {
   for (const checkbox of taskChecks) manualTaskState[checkbox.id] = checkbox.checked;
+  if (changedCheckbox) {
+    manualCompletionOrder = manualCompletionOrder.filter((id) => id !== changedCheckbox.id);
+    if (changedCheckbox.checked) manualCompletionOrder.push(changedCheckbox.id);
+  }
+  manualCompletionOrder = manualCompletionOrder.filter((id) => manualTaskState[id]);
   saveValue(manualStorageKey, manualTaskState);
+  saveValue(manualHistoryStorageKey, manualCompletionOrder);
 }
 
 function saveCheckerSettings() {
@@ -91,16 +107,21 @@ function renderBadgeIndicators() {
     if (!indicator) {
       indicator = document.createElement('span');
       indicator.className = 'badge-check-result';
-      indicator.setAttribute('aria-hidden', 'true');
-      taskLabel.append(indicator);
+      taskLabel.insertBefore(indicator, taskLabel.querySelector('.game-name'));
     }
 
     const result = badgeResults[checkbox.id];
     indicator.classList.toggle('is-owned', result === true);
     indicator.classList.toggle('is-missing', result === false);
     indicator.classList.toggle('is-unknown', result !== true && result !== false);
-    indicator.textContent = result === true ? '✓' : result === false ? '×' : '…';
-    indicator.title = result === true ? 'Badge confirmed' : result === false ? 'Badge not owned' : 'Badge status not confirmed';
+    indicator.replaceChildren();
+    indicator.hidden = result !== true && result !== false;
+    if (result === true || result === false) {
+      const icon = document.createElement('img');
+      icon.src = result ? 'badge-check.png' : 'badge-cross.png';
+      icon.alt = '';
+      indicator.append(icon);
+    }
   }
 }
 
@@ -119,9 +140,11 @@ function setPrivateInventory(isPrivate) {
 
 function applyCheckerMode() {
   badgeLookupForm.hidden = !checkerActive;
+  document.querySelector('.auto-badge-box').classList.toggle('is-enabled', checkerActive);
   checklistBox.classList.toggle('badge-checker-active', checkerActive);
+  checkBadgesControl.hidden = !checkerActive || !resultsUsername;
   checkBadgesButton.disabled = !checkerActive;
-  completionResetButton.textContent = checkerActive ? 'Reset manual progress' : 'Reset?';
+  completionResetButton.textContent = 'Reset?';
   setPrivateInventory(privateInventory);
 
   if (checkerActive) {
@@ -130,7 +153,7 @@ function applyCheckerMode() {
     if (checkerUsername && resultsUsername) {
       setCheckerMessage('Last confirmed results are for @' + resultsUsername + '.', 'success');
     } else {
-      setCheckerMessage('Enter a Roblox username to check the partner game badges.');
+      setCheckerMessage('');
     }
   } else {
     for (const checkbox of taskChecks) checkbox.checked = manualTaskState[checkbox.id];
@@ -155,6 +178,7 @@ function setBadgeResults(results, username) {
   resultsUsername = username;
   for (const checkbox of taskChecks) checkbox.checked = badgeResults[checkbox.id] === true;
   renderBadgeIndicators();
+  checkBadgesControl.hidden = !checkerActive || !resultsUsername;
   updateChecklistCompletion();
 }
 
@@ -258,7 +282,7 @@ tabs.forEach((tab, index) => {
 });
 
 checklistForm.addEventListener('change', (event) => {
-  if (!checkerActive && event.target.matches('.task-check')) saveManualChecklist();
+  if (!checkerActive && event.target.matches('.task-check')) saveManualChecklist(event.target);
   updateChecklistCompletion();
 });
 checklistForm.addEventListener('reset', () => queueMicrotask(() => {
@@ -273,6 +297,15 @@ completionResetButton.addEventListener('click', () => {
   } else {
     checklistForm.reset();
   }
+});
+completionUndoButton.addEventListener('click', () => {
+  if (checkerActive) return;
+  const lastTaskId = manualCompletionOrder.pop() || [...taskChecks].reverse().find((checkbox) => checkbox.checked)?.id;
+  const lastTask = taskChecks.find((checkbox) => checkbox.id === lastTaskId);
+  if (!lastTask) return;
+  lastTask.checked = false;
+  saveManualChecklist();
+  updateChecklistCompletion();
 });
 badgeCheckerToggle.addEventListener('change', () => {
   checkerActive = badgeCheckerToggle.checked;

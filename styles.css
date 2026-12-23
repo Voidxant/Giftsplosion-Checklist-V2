@@ -219,12 +219,19 @@ h1 {
 }
 
 .auto-badge-box {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 18px;
   margin-top: 18px;
   padding: 15px 18px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.auto-badge-box.is-enabled {
+  display: flex;
+  width: 100%;
 }
 
 .auto-badge-toggle {
@@ -277,6 +284,30 @@ h1 {
   cursor: pointer;
 }
 
+.badge-lookup-form button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  border: 1px solid rgba(126, 134, 143, 0.45);
+  border-radius: 50%;
+  background: rgba(205, 210, 216, 0.62);
+  color: #343a40;
+}
+
+.badge-lookup-form button:hover {
+  background: rgba(185, 192, 200, 0.78);
+}
+
+.badge-lookup-form button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .badge-lookup-form button:hover,
 .check-badges-button:not(:disabled):hover {
   background: #873247;
@@ -320,15 +351,61 @@ h1 {
   position: relative;
   display: grid;
   gap: 16px;
+  max-height: min(72vh, 900px);
   padding: 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #9b9b9b #e6dbd5;
+  scrollbar-width: thin;
+}
+
+.checklist-box.is-complete {
+  overflow: hidden;
+}
+
+.checklist-box::-webkit-scrollbar {
+  width: 10px;
+}
+
+.checklist-box::-webkit-scrollbar-track {
+  margin: 10px 3px;
+  border-radius: 10px;
+  background: #e6dbd5;
+}
+
+.checklist-box::-webkit-scrollbar-thumb {
+  border: 2px solid #e6dbd5;
+  border-radius: 10px;
+  background: #9b9b9b;
 }
 
 .checklist-toolbar {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 18px;
+}
+
+.check-badges-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.check-badges-control[hidden] {
+  display: none;
+}
+
+.check-badges-note {
+  max-width: min(420px, 70vw);
+  color: #81777b;
+  font-size: 0.66rem;
+  line-height: 1.25;
+  text-align: right;
 }
 
 .checklist-content {
@@ -393,10 +470,16 @@ h1 {
 .badge-check-result {
   display: none;
   flex: 0 0 auto;
-  min-width: 1.25em;
-  margin-left: auto;
-  font-weight: 700;
-  text-align: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 0;
+}
+
+.badge-check-result img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .badge-checker-active .task-label {
@@ -409,6 +492,10 @@ h1 {
 
 .badge-checker-active .task-label .badge-check-result {
   display: inline-block;
+}
+
+.badge-checker-active .task-label .badge-check-result[hidden] {
+  display: none;
 }
 
 .badge-check-result.is-owned {
@@ -428,8 +515,14 @@ h1 {
   pointer-events: none;
 }
 
-.badge-checker-active .finished-task .badge-check-result {
-  display: inline-block;
+.badge-checker-active .finished-check {
+  border: 0;
+  border-radius: 0;
+  background: url("badge-check.png") center / contain no-repeat;
+}
+
+.badge-checker-active .finished-check::after {
+  display: none;
 }
 
 .game:has(.task-check:checked),
@@ -771,7 +864,14 @@ h1 {
   text-align: center;
 }
 
-.completion-message button {
+.completion-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.completion-actions button {
   padding: 8px 18px;
   border: 1px solid #713344;
   border-radius: 8px;
@@ -782,11 +882,15 @@ h1 {
   cursor: pointer;
 }
 
-.completion-message button:hover {
+.badge-checker-active .completion-message button {
+  display: none;
+}
+
+.completion-actions button:hover {
   background: #873247;
 }
 
-.completion-message button:focus-visible {
+.completion-actions button:focus-visible {
   outline: 2px solid #a13d50;
   outline-offset: 3px;
 }
@@ -1367,6 +1471,11 @@ h1 {
   .check-badges-button {
     padding: 7px 11px;
     font-size: 0.9rem;
+  }
+
+  .check-badges-note {
+    max-width: 68vw;
+    font-size: 0.61rem;
   }
 
   .badge-lookup-form {

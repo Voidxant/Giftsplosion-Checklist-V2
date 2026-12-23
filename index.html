@@ -42,7 +42,7 @@
       <form class="badge-lookup-form" id="badge-lookup-form" hidden>
         <label class="sr-only" for="badge-username">Roblox username</label>
         <input id="badge-username" name="username" type="text" maxlength="20" autocomplete="off" placeholder="Enter your Roblox Username">
-        <button type="submit" id="badge-submit">Check username</button>
+        <button type="submit" id="badge-submit" aria-label="Search Roblox username" title="Search Roblox username"><img src="badge-search.png" alt=""></button>
       </form>
       <p class="badge-checker-status" id="badge-checker-status" role="status" aria-live="polite"></p>
     </section>
@@ -56,7 +56,10 @@
             <div class="progress-track" aria-hidden="true"><span class="progress-fill"></span></div>
             <img class="finish-character" src="roblox-character.png" alt="" aria-hidden="true">
           </div>
-          <button type="button" class="check-badges-button" id="check-badges-button" disabled>Check badges</button>
+          <div class="check-badges-control" id="check-badges-control" hidden>
+            <small class="check-badges-note">Badge checker already updates live once a while, use the button for forced manual check</small>
+            <button type="button" class="check-badges-button" id="check-badges-button" disabled>Check badges</button>
+          </div>
         </div>
         <div class="checklist-content">
       <section class="category unfinished-category" aria-labelledby="unfinished-heading">
@@ -757,10 +760,14 @@
           <label class="finished-task finished-29" for="game-29"><span class="finished-check" aria-hidden="true"></span><span>untitled boxing game</span></label>
         </div>
       </section>
+        </div>
     <div class="checklist-complete-overlay" id="checklist-complete-overlay" hidden>
       <div class="completion-message" role="status">
         <p>All game tasks are done.</p>
-        <button type="button" id="completion-reset">Reset?</button>
+        <div class="completion-actions">
+          <button type="button" id="completion-reset">Reset?</button>
+          <button type="button" id="completion-undo">Undo (-1)</button>
+        </div>
       </div>
     </div>
     <div class="private-inventory-overlay" id="private-inventory-overlay" hidden>
@@ -769,7 +776,6 @@
         <small>Auto badge checker requires public inventory</small>
       </div>
     </div>
-        </div>
       </section>
     </form>
     </div>
