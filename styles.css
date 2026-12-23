@@ -1382,6 +1382,12 @@ h1 {
 }
 
 @media (max-width: 540px) {
+  .site-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .site-nav::before,
   .site-nav::after {
     width: 20vw;
@@ -1393,8 +1399,13 @@ h1 {
   }
 
   .hub-link {
-    left: 7px;
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 2;
+    margin: 8px auto 0;
     width: max-content;
+    transform: none;
   }
 
   .hub-link span {
@@ -1429,11 +1440,27 @@ h1 {
   }
 
   .nav-heading {
-    padding-left: 64px;
+    padding: 5px 8px 0;
   }
 
   .nav-heading h1 {
     font-size: clamp(1.15rem, 5.2vw, 1.55rem);
+  }
+
+  .unwrapping-row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "day" "time" "status";
+    gap: 6px;
+  }
+
+  .unwrapping-row .countdown-status {
+    grid-area: status;
+    justify-items: start;
+    gap: 4px;
+  }
+
+  .unwrapping-row .countdown-value {
+    font-size: clamp(1.05rem, 5.2vw, 1.4rem);
   }
 
   .nav-tab {
