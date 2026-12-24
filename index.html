@@ -23,6 +23,7 @@
       <button type="button" class="nav-tab" id="countdowns-tab" role="tab" aria-selected="true" aria-controls="countdowns-panel">Live Countdowns</button>
       <button type="button" class="nav-tab" id="checklist-tab" role="tab" aria-selected="false" aria-controls="checklist-panel" tabindex="-1">Checklist</button>
     </div>
+    <span class="site-version" tabindex="0" aria-label="Version 2.10. Any future updates made live will be visible after a page refresh">ver 2.10<span class="version-tooltip" role="tooltip">Any future updates made live will be visible after a page refresh</span></span>
   </nav>
   <main class="page">
     <div class="checklist-panel" id="checklist-panel" role="tabpanel" aria-labelledby="checklist-tab" tabindex="0" hidden>
@@ -56,8 +57,10 @@
             <img class="finish-character" src="roblox-character.png" alt="" aria-hidden="true">
           </div>
           <div class="check-badges-control" id="check-badges-control" hidden>
-            <small class="check-badges-note">Badge checker already updates live once a while, use the button for forced manual check</small>
-            <button type="button" class="check-badges-button" id="check-badges-button" disabled>Check badges</button>
+            <span class="check-badges-tooltip" id="check-badges-tooltip" role="tooltip" hidden>Badge checker already updates live once a while, use the button for forced manual check</span>
+            <button type="button" class="check-badges-button" id="check-badges-button" aria-label="Check badges now" aria-describedby="check-badges-tooltip" disabled>
+              <svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="55" cy="57" r="43"/><path d="M86 88l29 29M36 16h17l18 27H48zM78 16h18L78 43H60zM55 43v8M46 49h18v8H46z"/><circle cx="55" cy="74" r="23"/><path d="M47 73l6 6 12-14"/></svg>
+            </button>
           </div>
         </div>
         <div class="checklist-content">
@@ -771,7 +774,7 @@
     </div>
     <div class="private-inventory-overlay" id="private-inventory-overlay" hidden>
       <div class="private-inventory-message" role="status">
-        <p>Your inventory is private</p>
+        <p>Inventory is private</p>
         <small>Auto badge checker requires public inventory</small>
       </div>
     </div>
@@ -852,6 +855,10 @@
       </aside>
     </section>
   </main>
+  <div class="back-to-top" id="back-to-top" hidden>
+    <span>Back on Top?</span>
+    <button type="button" id="back-to-top-button" aria-label="Scroll back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  </div>
 </body>
 </html>
 

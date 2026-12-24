@@ -13,6 +13,11 @@ const badgeUsernameInput = document.getElementById('badge-username');
 const badgeCheckerStatus = document.getElementById('badge-checker-status');
 const checkBadgesButton = document.getElementById('check-badges-button');
 const checkBadgesControl = document.getElementById('check-badges-control');
+const checkBadgesTooltip = document.getElementById('check-badges-tooltip');
+const backToTop = document.getElementById('back-to-top');
+const siteNav = document.querySelector('.site-nav');
+let badgeTooltipTimer = 0;
+let versionTooltipTimer = 0;
 const manualStorageKey = 'giftsplosion-checklist-manual-v1';
 const manualHistoryStorageKey = 'giftsplosion-checklist-history-v1';
 const checkerStorageKey = 'giftsplosion-badge-checker-v1';
@@ -323,6 +328,59 @@ badgeLookupForm.addEventListener('submit', (event) => {
   runBadgeCheck(badgeUsernameInput.value);
 });
 checkBadgesButton.addEventListener('click', () => runBadgeCheck(badgeUsernameInput.value));
+function showBadgeTooltipAfterDelay() {
+  clearTimeout(badgeTooltipTimer);
+  checkBadgesTooltip.hidden = true;
+  badgeTooltipTimer = window.setTimeout(() => {
+    checkBadgesTooltip.hidden = false;
+  }, 2000);
+}
+function hideBadgeTooltip() {
+  clearTimeout(badgeTooltipTimer);
+  checkBadgesTooltip.hidden = true;
+}
+checkBadgesButton.addEventListener('pointerenter', showBadgeTooltipAfterDelay);
+checkBadgesButton.addEventListener('pointerleave', hideBadgeTooltip);
+checkBadgesButton.addEventListener('pointercancel', hideBadgeTooltip);
+checkBadgesButton.addEventListener('pointerup', (event) => {
+  if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+  clearTimeout(badgeTooltipTimer);
+  if (checkBadgesTooltip.hidden) return;
+  badgeTooltipTimer = window.setTimeout(hideBadgeTooltip, 4000);
+});
+checkBadgesButton.addEventListener('focus', showBadgeTooltipAfterDelay);
+checkBadgesButton.addEventListener('blur', hideBadgeTooltip);
+const versionLabel = document.querySelector('.site-version');
+versionLabel.addEventListener('pointerdown', (event) => {
+  if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+  clearTimeout(versionTooltipTimer);
+  versionLabel.classList.remove('is-tooltip-open');
+  versionTooltipTimer = window.setTimeout(() => versionLabel.classList.add('is-tooltip-open'), 600);
+});
+function closeVersionTooltip(event) {
+  if (event?.pointerType && event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+  clearTimeout(versionTooltipTimer);
+  if (versionLabel.classList.contains('is-tooltip-open')) {
+    versionTooltipTimer = window.setTimeout(() => versionLabel.classList.remove('is-tooltip-open'), 4000);
+  }
+}
+versionLabel.addEventListener('pointerup', closeVersionTooltip);
+versionLabel.addEventListener('pointercancel', closeVersionTooltip);
+versionLabel.addEventListener('pointerleave', closeVersionTooltip);
+versionLabel.addEventListener('blur', () => versionLabel.classList.remove('is-tooltip-open'));
+document.getElementById('back-to-top-button').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
+function updateBackToTopVisibility() {
+  const navBottom = siteNav.getBoundingClientRect().bottom;
+  document.documentElement.style.setProperty('--site-nav-bottom', `${Math.ceil(navBottom)}px`);
+  const atPageBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+  backToTop.hidden = !atPageBottom;
+}
+window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+window.addEventListener('resize', updateBackToTopVisibility);
+new MutationObserver(updateBackToTopVisibility).observe(checklistPanel, { attributes: true, attributeFilter: ['hidden'] });
+updateBackToTopVisibility();
 window.setInterval(maybeRefreshBadges, 30000);
 document.addEventListener('visibilitychange', maybeRefreshBadges);
 applyCheckerMode();
