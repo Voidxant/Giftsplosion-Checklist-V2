@@ -16,6 +16,7 @@ const files = [
   'badge-check.png',
   'badge-cross.png',
   'badge-search.png',
+  'badge-search-medal.png',
   'checklist-character-art.png',
   'checklist-top-bg.png',
   'nav-cloud-left.png',

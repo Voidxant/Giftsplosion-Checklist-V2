@@ -10,6 +10,7 @@ const progressCount = document.getElementById('progress-count');
 const completionResetButton = document.getElementById('completion-reset');
 const completionUndoButton = document.getElementById('completion-undo');
 const privateInventoryOverlay = document.getElementById('private-inventory-overlay');
+const badgeCheckingOverlay = document.getElementById('badge-checking-overlay');
 const badgeCheckerToggle = document.getElementById('badge-checker-toggle');
 const badgeLookupForm = document.getElementById('badge-lookup-form');
 const badgeUsernameInput = document.getElementById('badge-username');
@@ -142,6 +143,7 @@ function updateChecklistCompletion() {
   completionRing.setAttribute('aria-valuenow', String(percent));
   progressCount.textContent = `${completedCount}/${taskChecks.length} Finished`;
   const complete = taskChecks.length > 0 && taskChecks.every((checkbox) => checkbox.checked);
+  if (complete) checklistBox.scrollTop = 0;
   checklistBox.classList.toggle('is-complete', complete);
   completionOverlay.hidden = !complete;
 }
@@ -150,7 +152,14 @@ function setPrivateInventory(isPrivate) {
   privateInventory = isPrivate;
   checklistBox.classList.toggle('is-private', isPrivate);
   privateInventoryOverlay.hidden = !isPrivate;
+  if (isPrivate) checklistBox.scrollTop = 0;
   for (const checkbox of taskChecks) checkbox.disabled = checkerActive || isPrivate;
+}
+
+function setBadgeChecking(isChecking) {
+  checklistBox.classList.toggle('is-checking', isChecking);
+  badgeCheckingOverlay.hidden = !isChecking;
+  if (isChecking) checklistBox.scrollTop = 0;
 }
 
 function applyCheckerMode() {
@@ -206,6 +215,8 @@ async function runBadgeCheck(username = checkerUsername) {
     return;
   }
 
+  setPrivateInventory(false);
+  setBadgeChecking(true);
   checkerUsername = cleanUsername;
   badgeUsernameInput.value = cleanUsername;
   saveCheckerSettings();
@@ -261,6 +272,7 @@ async function runBadgeCheck(username = checkerUsername) {
     if (requestGeneration === badgeRequestGeneration) {
       badgeRequestInProgress = false;
       checkBadgesButton.disabled = !checkerActive;
+      setBadgeChecking(false);
     }
   }
 }
@@ -328,6 +340,7 @@ badgeCheckerToggle.addEventListener('change', () => {
   if (!checkerActive) {
     badgeRequestGeneration++;
     badgeRequestInProgress = false;
+    setBadgeChecking(false);
   }
   applyCheckerMode();
   saveCheckerSettings();

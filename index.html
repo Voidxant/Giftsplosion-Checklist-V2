@@ -62,7 +62,7 @@
           <div class="check-badges-control" id="check-badges-control" hidden>
             <span class="check-badges-tooltip" id="check-badges-tooltip" role="tooltip" hidden>Badge checker already updates live once a while, use the button for forced manual check</span>
             <button type="button" class="check-badges-button" id="check-badges-button" aria-label="Check badges now" aria-describedby="check-badges-tooltip" disabled>
-              <svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="55" cy="57" r="43"/><path d="M86 88l29 29M36 16h17l18 27H48zM78 16h18L78 43H60zM55 43v8M46 49h18v8H46z"/><circle cx="55" cy="74" r="23"/><path d="M47 73l6 6 12-14"/></svg>
+              <img src="badge-search-medal.png" alt="">
             </button>
           </div>
         </div>
@@ -779,6 +779,12 @@
       <div class="private-inventory-message" role="status">
         <p>Inventory is private</p>
         <small>Auto badge checker requires public inventory</small>
+      </div>
+    </div>
+    <div class="badge-checking-overlay" id="badge-checking-overlay" hidden>
+      <div class="badge-checking-message" role="status" aria-live="polite">
+        <p>Rechecking badges</p>
+        <span>...</span>
       </div>
     </div>
       </section>
