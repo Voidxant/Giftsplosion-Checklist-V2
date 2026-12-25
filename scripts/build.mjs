@@ -16,6 +16,8 @@ const files = [
   'badge-check.png',
   'badge-cross.png',
   'badge-search.png',
+  'checklist-character-art.png',
+  'checklist-top-bg.png',
   'nav-cloud-left.png',
   'nav-cloud-right.png',
   'roblox-character.png',

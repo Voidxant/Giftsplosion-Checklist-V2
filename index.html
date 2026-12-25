@@ -52,9 +52,12 @@
       <section class="checklist-box" id="checklist-box" aria-label="Box 2">
         <div class="checklist-toolbar">
           <div class="progress-summary">
-            <span class="progress-count"></span>
+            <span class="completion-ring" id="completion-ring" role="progressbar" aria-label="Game tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="completion-ring-copy"><strong id="completion-percent">0%</strong><span>Completed</span></span>
+            </span>
+            <span class="progress-count" id="progress-count">0/29 Finished</span>
             <div class="progress-track" aria-hidden="true"><span class="progress-fill"></span></div>
-            <img class="finish-character" src="roblox-character.png" alt="" aria-hidden="true">
+            <img class="finish-character" src="checklist-character-art.png" alt="" aria-hidden="true">
           </div>
           <div class="check-badges-control" id="check-badges-control" hidden>
             <span class="check-badges-tooltip" id="check-badges-tooltip" role="tooltip" hidden>Badge checker already updates live once a while, use the button for forced manual check</span>
@@ -855,10 +858,10 @@
       </aside>
     </section>
   </main>
-  <div class="back-to-top" id="back-to-top" hidden>
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back on Top? Scroll to the top" hidden>
     <span>Back on Top?</span>
-    <button type="button" id="back-to-top-button" aria-label="Scroll back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
-  </div>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
 </body>
 </html>
 

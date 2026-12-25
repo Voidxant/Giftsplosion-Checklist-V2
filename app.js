@@ -4,6 +4,9 @@ const checklistForm = document.querySelector('.checklist');
 const checklistBox = document.getElementById('checklist-box');
 const taskChecks = [...checklistForm.querySelectorAll('.task-check')];
 const completionOverlay = document.getElementById('checklist-complete-overlay');
+const completionRing = document.getElementById('completion-ring');
+const completionPercent = document.getElementById('completion-percent');
+const progressCount = document.getElementById('progress-count');
 const completionResetButton = document.getElementById('completion-reset');
 const completionUndoButton = document.getElementById('completion-undo');
 const privateInventoryOverlay = document.getElementById('private-inventory-overlay');
@@ -15,7 +18,6 @@ const checkBadgesButton = document.getElementById('check-badges-button');
 const checkBadgesControl = document.getElementById('check-badges-control');
 const checkBadgesTooltip = document.getElementById('check-badges-tooltip');
 const backToTop = document.getElementById('back-to-top');
-const siteNav = document.querySelector('.site-nav');
 let badgeTooltipTimer = 0;
 let versionTooltipTimer = 0;
 const manualStorageKey = 'giftsplosion-checklist-manual-v1';
@@ -131,6 +133,14 @@ function renderBadgeIndicators() {
 }
 
 function updateChecklistCompletion() {
+  const completedCount = taskChecks.filter((checkbox) => checkbox.checked).length;
+  const percent = Math.round((completedCount / taskChecks.length) * 100);
+  completionPercent.textContent = `${percent}%`;
+  completionRing.style.setProperty('--completion-progress', `${percent}%`);
+  completionRing.style.setProperty('--completion-fade-end', `${Math.min(8, percent)}%`);
+  completionRing.classList.toggle('is-complete', percent === 100);
+  completionRing.setAttribute('aria-valuenow', String(percent));
+  progressCount.textContent = `${completedCount}/${taskChecks.length} Finished`;
   const complete = taskChecks.length > 0 && taskChecks.every((checkbox) => checkbox.checked);
   checklistBox.classList.toggle('is-complete', complete);
   completionOverlay.hidden = !complete;
@@ -368,12 +378,10 @@ versionLabel.addEventListener('pointerup', closeVersionTooltip);
 versionLabel.addEventListener('pointercancel', closeVersionTooltip);
 versionLabel.addEventListener('pointerleave', closeVersionTooltip);
 versionLabel.addEventListener('blur', () => versionLabel.classList.remove('is-tooltip-open'));
-document.getElementById('back-to-top-button').addEventListener('click', () => {
+backToTop.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
 function updateBackToTopVisibility() {
-  const navBottom = siteNav.getBoundingClientRect().bottom;
-  document.documentElement.style.setProperty('--site-nav-bottom', `${Math.ceil(navBottom)}px`);
   const atPageBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
   backToTop.hidden = !atPageBottom;
 }
