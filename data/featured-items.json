@@ -1,0 +1,153 @@
+{
+  "catalogEndpoint": "https://catalog.roblox.com/v1/catalog/items/details",
+  "thumbnailEndpoint": "https://thumbnails.roblox.com/v1/assets",
+  "robloxCatalogBase": "https://www.roblox.com/catalog/",
+  "announcementSources": [
+    {
+      "url": "https://thegiftsplosion.wiki/guides/shop-items/",
+      "label": "Giftsplosion shop items guide (community wiki)",
+      "sourceType": "community-wiki"
+    },
+    {
+      "url": "https://robloxs.wiki/wiki/giftsplosion-2026/",
+      "label": "Giftsplosion 2026 event page (community wiki)",
+      "sourceType": "community-wiki"
+    }
+  ],
+  "items": [
+    {
+      "id": "100981923",
+      "name": "Candy Cane Antlers",
+      "wave": "12 Days of Joy — on-sale wave, Dec 23",
+      "evidenceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/",
+      "identitySourceUrl": "https://www.roblox.com/catalog/100981923/Candy-Cane-Antlers",
+      "sourceDate": "2026-12-26",
+      "confirmedAt": "2026-12-26T16:09:18Z",
+      "confirmationType": "public",
+      "historicalFacts": [
+        { "date": "2026-12-23", "text": "Listed in the Dec 23 on-sale wave; the event page reports a two-day duration.", "sourceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/", "sourceDate": "2026-12-26" },
+        { "date": "2026-12-26", "text": "A Giftsplosion shop guide reported this item on sale at 12,500 Robux.", "sourceUrl": "https://thegiftsplosion.wiki/guides/shop-items/", "sourceDate": "2026-12-26" }
+      ]
+    },
+    {
+      "id": "1241181117",
+      "name": "Crown of Festive Lights",
+      "wave": "12 Days of Joy — on-sale wave, Dec 23",
+      "evidenceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/",
+      "identitySourceUrl": "https://www.roblox.com/catalog/1241181117/Crown-of-Festive-Lights",
+      "sourceDate": "2026-12-26",
+      "confirmedAt": "2026-12-26T16:09:18Z",
+      "confirmationType": "public",
+      "historicalFacts": [
+        { "date": "2026-12-23", "text": "Listed in the Dec 23 on-sale wave; the event page reports a two-day duration.", "sourceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/", "sourceDate": "2026-12-26" },
+        { "date": "2026-12-25", "text": "The event page reports this item went Limited Unique. A separate Dec 26 shop guide reported it on sale, so the reports conflict; current status is taken only from the live catalog response.", "sourceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/", "sourceDate": "2026-12-26" }
+      ]
+    },
+    {
+      "id": "136776051",
+      "name": "Snowman Santa",
+      "wave": "12 Days of Joy — on-sale wave, Dec 23",
+      "evidenceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/",
+      "identitySourceUrl": "https://www.roblox.com/catalog/136776051/Snowman-Santa",
+      "sourceDate": "2026-12-26",
+      "confirmedAt": "2026-12-26T16:09:18Z",
+      "confirmationType": "public",
+      "historicalFacts": [
+        { "date": "2026-12-23", "text": "Listed in the Dec 23 on-sale wave; the event page reports a two-day duration.", "sourceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/", "sourceDate": "2026-12-26" },
+        { "date": "2026-12-26", "text": "A Giftsplosion shop guide reported this item on sale at 1,000 Robux.", "sourceUrl": "https://thegiftsplosion.wiki/guides/shop-items/", "sourceDate": "2026-12-26" }
+      ]
+    },
+    {
+      "id": "11459567378",
+      "name": "Gingerbread Pal",
+      "wave": "12 Days of Joy — on-sale wave, Dec 25",
+      "evidenceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/",
+      "identitySourceUrl": "https://www.roblox.com/catalog/11459567378/Gingerbread-Pal",
+      "sourceDate": "2026-12-26",
+      "confirmedAt": "2026-12-26T16:09:18Z",
+      "confirmationType": "public",
+      "historicalFacts": [
+        { "date": "2026-12-25", "text": "Listed in the Dec 25 on-sale wave; the event page reports a three-day duration.", "sourceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/", "sourceDate": "2026-12-26" }
+      ]
+    },
+    {
+      "id": "583150211",
+      "name": "Telamon's Santa Chicken Suit",
+      "wave": "12 Days of Joy — on-sale wave, Dec 25",
+      "evidenceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/",
+      "identitySourceUrl": "https://www.roblox.com/catalog/583150211/Telamons-Santa-Chicken-Suit",
+      "sourceDate": "2026-12-26",
+      "confirmedAt": "2026-12-26T16:09:18Z",
+      "confirmationType": "public",
+      "historicalFacts": [
+        { "date": "2026-12-25", "text": "Listed in the Dec 25 on-sale wave; the event page reports a three-day duration.", "sourceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/", "sourceDate": "2026-12-26" }
+      ]
+    },
+    {
+      "id": "113717396025516",
+      "name": "Frostfall Valkyrie",
+      "wave": "12 Days of Joy — on-sale wave, Dec 25",
+      "evidenceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/",
+      "identitySourceUrl": "https://www.roblox.com/catalog/113717396025516/Frostfall-Valkyrie",
+      "sourceDate": "2026-12-26",
+      "confirmedAt": "2026-12-26T16:09:18Z",
+      "confirmationType": "public",
+      "historicalFacts": [
+        { "date": "2026-12-25", "text": "Listed in the Dec 25 on-sale wave; the event page reports a three-day duration.", "sourceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/", "sourceDate": "2026-12-26" }
+      ]
+    },
+    {
+      "id": "334106334",
+      "name": "Adurite Clockwork Shades",
+      "wave": null,
+      "evidenceUrl": "https://thegiftsplosion.wiki/guides/shop-items/",
+      "identitySourceUrl": "https://www.roblox.com/catalog/334106334/Adurite-Clockwork-Shades",
+      "sourceDate": "2026-12-26",
+      "confirmedAt": "2026-12-26T16:09:18Z",
+      "confirmationType": "public",
+      "historicalFacts": [
+        { "date": "2026-12-23", "text": "The Giftsplosion event page reports that the item moved to Limited on Dec 23.", "sourceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/", "sourceDate": "2026-12-26" },
+        { "date": "2026-12-26", "text": "A Giftsplosion shop guide reported this item as Limited and available through resale.", "sourceUrl": "https://thegiftsplosion.wiki/guides/shop-items/", "sourceDate": "2026-12-26" }
+      ]
+    },
+    {
+      "id": "562257932",
+      "name": "Warm Winter Scarf",
+      "wave": null,
+      "evidenceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/",
+      "identitySourceUrl": "https://www.roblox.com/catalog/562257932/Warm-Winter-Scarf",
+      "sourceDate": "2026-12-26",
+      "confirmedAt": "2026-12-26T16:09:18Z",
+      "confirmationType": "public",
+      "historicalFacts": [
+        { "date": "2026-12-22", "text": "The event page reports that this item went Limited Unique on Dec 22.", "sourceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/", "sourceDate": "2026-12-26" }
+      ]
+    },
+    {
+      "id": "189963816",
+      "name": "Festive Sword Valkyrie",
+      "wave": null,
+      "evidenceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/",
+      "identitySourceUrl": "https://www.roblox.com/catalog/189963816/Festive-Sword-Valkyrie",
+      "sourceDate": "2026-12-26",
+      "confirmedAt": "2026-12-26T16:09:18Z",
+      "confirmationType": "public",
+      "historicalFacts": [
+        { "date": "2026-12-24", "text": "The event page reports that this item went Limited on Dec 24.", "sourceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/", "sourceDate": "2026-12-26" }
+      ]
+    },
+    {
+      "id": "138761063",
+      "name": "Merrywrath",
+      "wave": null,
+      "evidenceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/",
+      "identitySourceUrl": "https://www.roblox.com/catalog/138761063/Merrywrath",
+      "sourceDate": "2026-12-26",
+      "confirmedAt": "2026-12-26T16:09:18Z",
+      "confirmationType": "public",
+      "historicalFacts": [
+        { "date": "2026-12-25", "text": "The event page reports that this item went Limited on Dec 25.", "sourceUrl": "https://robloxs.wiki/wiki/giftsplosion-2026/", "sourceDate": "2026-12-26" }
+      ]
+    }
+  ]
+}

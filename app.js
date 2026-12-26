@@ -416,6 +416,10 @@ const concertCountdown = document.getElementById('concert-countdown');
 const concertStatus = document.getElementById('concert-status');
 const concertCard = document.querySelector('.concert-card');
 const concertClosedMessage = document.getElementById('concert-closed-message');
+const countdownGrid = document.getElementById('countdown-grid');
+const featuredItemsPanel = document.getElementById('featured-items-panel');
+const countdownRevealButtons = [...document.querySelectorAll('[data-countdown-reveal]')];
+const countdownPanels = [...document.querySelectorAll('[data-countdown-panel]')];
 const concertEnabled = schedule.concert.enabled !== false;
 const invalidSchedules = new Set();
 
@@ -445,6 +449,24 @@ document.getElementById('gift-reference-note').hidden = schedule.giftbox.confirm
 document.getElementById('concert-reference-note').hidden = !concertEnabled || schedule.concert.confirmed;
 concertCard.classList.toggle('is-closed', !concertEnabled);
 concertClosedMessage.hidden = concertEnabled;
+const concertButton = countdownRevealButtons.find((button) => button.dataset.countdownReveal === 'concert');
+if (concertButton) concertButton.disabled = !concertEnabled;
+countdownRevealButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const panelName = button.dataset.countdownReveal;
+    if (panelName === 'concert' && !concertEnabled) return;
+    const showFeaturedItems = panelName === 'featured-items';
+    featuredItemsPanel.hidden = !showFeaturedItems;
+    countdownGrid.hidden = showFeaturedItems;
+    if (!showFeaturedItems) {
+      for (const panel of countdownPanels) panel.hidden = panel.dataset.countdownPanel !== panelName;
+    }
+    for (const selectorButton of countdownRevealButtons) {
+      selectorButton.setAttribute('aria-expanded', String(selectorButton === button));
+    }
+    if (showFeaturedItems) globalThis.GiftsplosionFeaturedItems?.open();
+  });
+});
 rows.forEach((row, index) => {
   row.querySelector('h3').textContent = schedule.unwrapping[index].label;
 });

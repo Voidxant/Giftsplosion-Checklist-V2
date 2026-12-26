@@ -9,6 +9,7 @@
   <script src="countdown-config.js" defer></script>
   <script src="countdown-core.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="featured-items.js" defer></script>
 </head>
 <body>
   <nav class="site-nav" aria-label="Page sections">
@@ -23,7 +24,7 @@
       <button type="button" class="nav-tab" id="countdowns-tab" role="tab" aria-selected="true" aria-controls="countdowns-panel">Live Countdowns</button>
       <button type="button" class="nav-tab" id="checklist-tab" role="tab" aria-selected="false" aria-controls="checklist-panel" tabindex="-1">Checklist</button>
     </div>
-    <span class="site-version" tabindex="0" aria-label="Version 2.10. Any future updates made live will be visible after a page refresh">ver 2.10<span class="version-tooltip" role="tooltip">Any future updates made live will be visible after a page refresh</span></span>
+    <span class="site-version" tabindex="0" aria-label="Version 2.14. Any future updates made live will be visible after a page refresh">ver 2.14<span class="version-tooltip" role="tooltip">Any future updates made live will be visible after a page refresh</span></span>
   </nav>
   <main class="page">
     <div class="checklist-panel" id="checklist-panel" role="tabpanel" aria-labelledby="checklist-tab" tabindex="0" hidden>
@@ -57,7 +58,7 @@
             </span>
             <span class="progress-count" id="progress-count">0/29 Finished</span>
             <div class="progress-track" aria-hidden="true"><span class="progress-fill"></span></div>
-            <img class="finish-character" src="checklist-character-art.png" alt="" aria-hidden="true">
+            <img class="finish-character" src="progress-character.png" alt="" aria-hidden="true">
           </div>
           <div class="check-badges-control" id="check-badges-control" hidden>
             <span class="check-badges-tooltip" id="check-badges-tooltip" role="tooltip" hidden>Badge checker already updates live once a while, use the button for forced manual check</span>
@@ -783,7 +784,7 @@
     </div>
     <div class="badge-checking-overlay" id="badge-checking-overlay" hidden>
       <div class="badge-checking-message" role="status" aria-live="polite">
-        <p>Rechecking badges</p>
+        <p>Checking badges</p>
         <span>...</span>
       </div>
     </div>
@@ -795,8 +796,17 @@
         <h1><span class="live-indicator is-live-active" id="live-indicator"><span class="live-dot" aria-hidden="true"></span>Live</span> Countdowns</h1>
       </header>
       <noscript><p class="countdown-note">Live countdowns require JavaScript.</p></noscript>
-      <div class="countdown-grid">
-        <article class="countdown-card unwrapping-card">
+      <nav class="countdown-selector" aria-label="Choose a countdown">
+        <button type="button" data-countdown-reveal="unwrapping" aria-expanded="false">Unwrapping Time</button>
+        <button type="button" data-countdown-reveal="wrapping" aria-expanded="false">Wrapping Reset</button>
+        <button type="button" class="concert-selector" data-countdown-reveal="concert" aria-expanded="false" disabled>
+          <svg class="countdown-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+          <span>Concert</span>
+        </button>
+        <button type="button" data-countdown-reveal="featured-items" aria-expanded="false">Featured Items Sale</button>
+      </nav>
+      <div class="countdown-grid" id="countdown-grid" hidden>
+        <article class="countdown-card unwrapping-card" data-countdown-panel="unwrapping" hidden>
           <h2>Unwrapping Times</h2>
           <div class="unwrapping-row" data-unwrapping="0">
             <h3>Day 1</h3>
@@ -832,7 +842,7 @@
             </div>
           </div>
         </article>
-        <article class="countdown-card gift-reset-card">
+        <article class="countdown-card gift-reset-card" data-countdown-panel="wrapping" hidden>
           <h2>New Giftbox Wrapping Reset</h2>
           <p class="countdown-label">Daily reset</p>
           <p class="countdown-value" id="gift-countdown" role="timer" aria-live="off">00h 00m 00s</p>
@@ -846,7 +856,7 @@
           </div>
           <p class="countdown-note" id="gift-reference-note" hidden>Gift schedule reference is provisional.</p>
         </article>
-        <article class="countdown-card concert-card is-closed">
+        <article class="countdown-card concert-card is-closed" data-countdown-panel="concert" hidden>
           <div class="concert-details">
             <h2>Concert Rerun Reset</h2>
             <p class="countdown-value" id="concert-countdown" role="timer" aria-live="off">00m 00s</p>
@@ -859,6 +869,41 @@
           <p class="concert-closed-message" id="concert-closed-message">Concert is Inactive</p>
         </article>
       </div>
+      <section class="featured-items-panel" id="featured-items-panel" aria-labelledby="featured-items-title" hidden>
+        <header class="featured-items-header">
+          <div>
+            <h2 id="featured-items-title">Featured Items Sale</h2>
+            <p>Live Roblox catalog facts and sourced Giftsplosion item history.</p>
+          </div>
+          <span class="featured-live-badge"><span aria-hidden="true"></span><span id="featured-live-label">Waiting for catalog</span></span>
+        </header>
+        <p class="featured-tracker-status" id="featured-tracker-status" role="status" aria-live="polite">Loading the tracker…</p>
+        <div class="featured-scan-meta" aria-live="polite">
+          <p>Last successful catalog check: <time id="featured-catalog-checked">Not available yet</time></p>
+          <p>Last public source scan: <time id="featured-sources-checked">Not available yet</time></p>
+        </div>
+        <div class="featured-item-grid" id="featured-item-list" aria-label="Confirmed Giftsplosion marketplace items"></div>
+        <section class="featured-candidate-section" id="featured-candidate-section" aria-labelledby="featured-candidate-title" hidden>
+          <h3 id="featured-candidate-title">Unconfirmed candidates</h3>
+          <p>These IDs were found in a configured public source but have not been confirmed as Giftsplosion items.</p>
+          <div class="featured-item-grid featured-candidate-grid" id="featured-candidate-list"></div>
+        </section>
+        <section class="featured-mystery-card" id="featured-mystery-card">
+          <div class="featured-mystery-mark" aria-hidden="true">?</div>
+          <div><h3>Mystery Item</h3><p>No specific upcoming marketplace item has been publicly identified. No item name, price, or countdown is assumed.</p></div>
+        </section>
+        <details class="featured-history">
+          <summary>Past Waves &amp; Status History</summary>
+          <p class="featured-history-note">Saved catalog observations show when this tracker saw a status. They are not Roblox’s exact change times.</p>
+          <div id="featured-history-content"></div>
+        </details>
+        <details class="featured-sources">
+          <summary>Sources and scan coverage</summary>
+          <p id="featured-coverage-note">The tracker checks only its configured public sources. It is not an exhaustive scan.</p>
+          <div id="featured-source-status"></div>
+          <p class="featured-admin-note">Candidate approval is unavailable because this site has no authenticated admin system. Candidates stay unconfirmed.</p>
+        </details>
+      </section>
       <aside class="countdown-notice">
         <p>Live Countdown may be off by 5-10 seconds from the actual</p>
       </aside>
